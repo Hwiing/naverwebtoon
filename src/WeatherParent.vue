@@ -1,0 +1,621 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import cloudVideo from './assets/cloud.mp4'
+import rainVideo from './assets/rain.mp4'
+import sunVideo from './assets/sun.mp4'
+import BaseDashboardCard from './components/BaseDashboardCard.vue'
+import SearchBar from './components/SearchBar.vue'
+import WeatherCard from './components/WeatherCard.vue'
+import { mockForecasts } from './data/mockWeather'
+import { createLoadingCity, fetchLocationForecast } from './services/openMeteo'
+import type {
+  CityWeather,
+  LocationForecast,
+  WeatherCondition,
+  WeatherLocation,
+} from './types/weather'
+
+const searchQuery = ref('')
+const selectedCityId = ref('gyeonggi')
+const selectedCityInfo = ref('실시간 날씨 정보를 불러오고 있습니다.')
+const isLoading = ref(false)
+const apiError = ref('')
+const forecastByLocation = ref<Record<string, LocationForecast>>(
+  Object.fromEntries(mockForecasts.map((forecast) => [forecast.city.id, forecast])),
+)
+let requestController: AbortController | null = null
+
+const locations: WeatherLocation[] = [
+  {
+    id: 'gyeonggi',
+    name: '경기도',
+    baseCity: '수원시 기준',
+    latitude: 37.27,
+    longitude: 127.0,
+  },
+  {
+    id: 'chungbuk',
+    name: '충청북도',
+    baseCity: '청주시 기준',
+    latitude: 36.63,
+    longitude: 127.49,
+  },
+  {
+    id: 'gyeongnam',
+    name: '경상남도',
+    baseCity: '창원시 기준',
+    latitude: 35.23,
+    longitude: 128.68,
+  },
+]
+
+const weatherList = ref<CityWeather[]>([
+  ...locations.map(createLoadingCity),
+  ...mockForecasts.map((forecast) => forecast.city),
+])
+
+const selectedCity = computed(() => {
+  return weatherList.value.find((city) => city.id === selectedCityId.value) ?? weatherList.value[0]!
+})
+
+const filteredWeatherList = computed(() => {
+  const query = searchQuery.value.trim()
+  return weatherList.value.filter((city) => city.name.includes(query))
+})
+
+const videoByCondition: Record<WeatherCondition, string> = {
+  cloud: cloudVideo,
+  rain: rainVideo,
+  sun: sunVideo,
+}
+
+const backgroundVideo = computed(() => videoByCondition[selectedCity.value.condition])
+
+const selectedForecast = computed(() => forecastByLocation.value[selectedCityId.value])
+const hourlyForecast = computed(() => selectedForecast.value?.hourly ?? [])
+const dailyForecast = computed(() => selectedForecast.value?.daily ?? [])
+
+const forecastNotice = computed(() => {
+  if (!selectedCity.value.isLoaded) return 'Open-Meteo에서 예보를 불러오는 중입니다'
+  if (selectedCity.value.condition === 'rain') return '현재 비가 내리고 있습니다'
+  const rainyHour = hourlyForecast.value.slice(1).find((hour) => hour.rainChance >= 50)
+  if (rainyHour) return `${rainyHour.time}경 비가 예상됩니다`
+  if (selectedCity.value.condition === 'sun') return '당분간 맑은 날씨가 이어집니다'
+  return '당분간 큰 비 소식은 없습니다'
+})
+
+const lastUpdatedLabel = computed(() => {
+  if (selectedCity.value.source === 'mock') return '목업 데이터'
+  if (!selectedCity.value.updatedAt) return '업데이트 대기 중'
+  const time = selectedCity.value.updatedAt.slice(11, 16)
+  return `${time} 기준 업데이트`
+})
+
+watch(selectedCityInfo, (newInfo) => {
+  console.log(`👁️ [watch 감지] 상태 바 문구가 업데이트되었습니다 -> "${newInfo}"`)
+})
+
+const updateSearchQuery = (value: string) => {
+  searchQuery.value = value
+}
+
+const selectCity = (city: CityWeather) => {
+  selectedCityId.value = city.id
+  selectedCityInfo.value = `${city.name}의 날씨로 변경되었습니다.`
+  searchQuery.value = ''
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+const showDetail = (city: CityWeather) => {
+  if (!city.isLoaded) return
+
+  window.alert(
+    `${city.source === 'mock' ? '[목업 데이터] ' : ''}${city.name}(${city.baseCity})의 현재 날씨는 ${city.status}, 기온은 ${city.temp}°입니다.\n최고 ${city.high}° · 최저 ${city.low}° · 강수확률 ${city.rainChance}%\n좌표 ${city.latitude}°, ${city.longitude}°`,
+  )
+}
+
+const loadWeather = async () => {
+  requestController?.abort()
+  const controller = new AbortController()
+  requestController = controller
+  isLoading.value = true
+  apiError.value = ''
+
+  const results = await Promise.allSettled(
+    locations.map((location) => fetchLocationForecast(location, controller.signal)),
+  )
+  if (controller.signal.aborted) return
+  const failedLocations: string[] = []
+
+  results.forEach((result, index) => {
+    const location = locations[index]!
+    if (result.status === 'fulfilled') {
+      forecastByLocation.value[location.id] = result.value
+      const cityIndex = weatherList.value.findIndex((city) => city.id === location.id)
+      if (cityIndex >= 0) weatherList.value[cityIndex] = result.value.city
+    } else if (result.reason?.name !== 'AbortError') {
+      failedLocations.push(location.name)
+    }
+  })
+
+  if (failedLocations.length > 0) {
+    apiError.value = `${failedLocations.join(', ')} 날씨를 불러오지 못했습니다.`
+  } else {
+    selectedCityInfo.value = `${selectedCity.value.name} 실시간 날씨`
+  }
+
+  isLoading.value = false
+}
+
+onMounted(loadWeather)
+onBeforeUnmount(() => requestController?.abort())
+</script>
+
+<template>
+  <main class="weather-page">
+    <video
+      :key="backgroundVideo"
+      class="weather-background"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    >
+      <source :src="backgroundVideo" type="video/mp4" />
+    </video>
+    <div class="background-overlay" aria-hidden="true"></div>
+
+    <div class="weather-shell">
+      <header class="current-weather">
+        <div class="location-label">
+          <span aria-hidden="true">⌖</span>
+          {{ selectedCity.baseCity }}
+          <button
+            v-if="selectedCity.source === 'open-meteo'"
+            type="button"
+            class="refresh-button"
+            :disabled="isLoading"
+            aria-label="실시간 날씨 새로고침"
+            @click="loadWeather"
+          >
+            ↻
+          </button>
+        </div>
+        <h1>{{ selectedCity.name }}</h1>
+        <p class="current-temperature">{{ selectedCity.isLoaded ? `${selectedCity.temp}°` : '—' }}</p>
+        <p class="condition">{{ selectedCity.status }}</p>
+        <p v-if="selectedCity.isLoaded" class="high-low">
+          최고 {{ selectedCity.high }}° · 최저 {{ selectedCity.low }}°
+        </p>
+        <p v-else class="high-low">Open-Meteo 연결 중</p>
+      </header>
+
+      <BaseDashboardCard class="search-panel">
+        <SearchBar :search-query="searchQuery" @update-search="updateSearchQuery" />
+
+        <div class="city-results" aria-label="도시 목록">
+          <WeatherCard
+            v-for="weatherItem in filteredWeatherList"
+            :key="weatherItem.id"
+            :city="weatherItem"
+            :selected="weatherItem.id === selectedCity.id"
+            @select-card="selectCity"
+            @click-detail="showDetail"
+          />
+
+          <p v-if="filteredWeatherList.length === 0" class="empty-message">
+            일치하는 도시가 없습니다.
+          </p>
+        </div>
+      </BaseDashboardCard>
+
+      <BaseDashboardCard>
+        <div class="hourly-forecast">
+          <p class="forecast-notice">{{ forecastNotice }}</p>
+
+          <div v-if="hourlyForecast.length > 0" class="hourly-list" aria-label="시간대별 날씨">
+            <div v-for="hour in hourlyForecast" :key="hour.time" class="hourly-item">
+              <span class="hour-time">{{ hour.time }}</span>
+              <span class="hour-icon" aria-hidden="true">{{ hour.icon }}</span>
+              <span class="rain-chance">{{ hour.rainChance }}%</span>
+              <strong>{{ hour.temp }}°</strong>
+            </div>
+          </div>
+          <p v-else class="loading-message">시간대별 예보를 준비하고 있습니다.</p>
+        </div>
+      </BaseDashboardCard>
+
+      <BaseDashboardCard>
+        <div class="daily-forecast">
+          <h2><span class="calendar-icon" aria-hidden="true"></span>10일간의 일기예보</h2>
+
+          <div v-if="dailyForecast.length > 0" class="daily-list">
+            <div
+              v-for="(day, index) in dailyForecast"
+              :key="`${selectedCity.id}-${index}`"
+              class="daily-row"
+            >
+              <strong class="day-name">{{ day.day }}</strong>
+              <div class="daily-condition">
+                <span class="daily-icon" aria-hidden="true">{{ day.icon }}</span>
+                <span class="rain-chance">{{ day.rainChance }}%</span>
+              </div>
+              <span class="low-temp">{{ day.low }}°</span>
+              <div class="temperature-track" aria-hidden="true">
+                <span
+                  class="temperature-range"
+                  :style="{
+                    left: `${day.rangeStart}%`,
+                    width: `${day.rangeEnd - day.rangeStart}%`,
+                  }"
+                ></span>
+              </div>
+              <span class="high-temp">{{ day.high }}°</span>
+            </div>
+          </div>
+          <p v-else class="loading-message">10일 예보를 준비하고 있습니다.</p>
+        </div>
+      </BaseDashboardCard>
+
+      <footer class="weather-footer">
+        <span class="footer-dot"></span>
+        <p aria-live="polite">
+          <template v-if="apiError">{{ apiError }}</template>
+          <template v-else>
+            {{ selectedCityInfo }} · {{ lastUpdatedLabel }}
+            <template v-if="selectedCity.source === 'open-meteo'">
+              · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+            </template>
+          </template>
+        </p>
+        <button type="button" aria-label="현재 도시 상세 정보" @click="showDetail(selectedCity)">
+          ⓘ
+        </button>
+      </footer>
+    </div>
+  </main>
+</template>
+
+<style scoped>
+.weather-page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+}
+
+.weather-background,
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.weather-background {
+  z-index: -3;
+  object-fit: cover;
+}
+
+.background-overlay {
+  z-index: -2;
+  background:
+    radial-gradient(circle at 50% 5%, rgb(119 149 184 / 20%), transparent 37%),
+    linear-gradient(180deg, rgb(5 17 35 / 35%) 0%, rgb(4 15 32 / 52%) 45%, rgb(2 10 24 / 76%) 100%);
+  pointer-events: none;
+}
+
+.weather-shell {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: max(36px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+}
+
+.current-weather {
+  display: grid;
+  justify-items: center;
+  padding: 10px 0 28px;
+  text-align: center;
+  text-shadow: 0 2px 12px rgb(0 10 28 / 24%);
+}
+
+.location-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 2px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.refresh-button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 8%);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.current-weather h1 {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.current-temperature {
+  margin: -2px 0 -8px;
+  font-size: clamp(92px, 28vw, 126px);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.condition,
+.high-low {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.condition {
+  color: rgb(255 255 255 / 76%);
+}
+
+.high-low {
+  font-weight: 500;
+}
+
+.search-panel {
+  padding: 0 0 14px;
+}
+
+.city-results {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 14px 3px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.city-results::-webkit-scrollbar,
+.hourly-list::-webkit-scrollbar {
+  display: none;
+}
+
+.empty-message {
+  width: 100%;
+  margin: 8px 0 2px;
+  color: rgb(255 255 255 / 64%);
+  text-align: center;
+}
+
+.hourly-forecast {
+  padding: 0 0 18px;
+}
+
+.forecast-notice {
+  margin: 0;
+  padding: 17px 18px 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  font-size: 15px;
+}
+
+.hourly-list {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 18px 18px 2px;
+  scrollbar-width: none;
+}
+
+.loading-message {
+  margin: 0;
+  padding: 26px 18px;
+  color: rgb(255 255 255 / 58%);
+  font-size: 13px;
+  text-align: center;
+}
+
+.hourly-item {
+  display: grid;
+  flex: 0 0 46px;
+  justify-items: center;
+  gap: 7px;
+}
+
+.hour-time {
+  min-width: max-content;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hour-icon,
+.daily-icon {
+  font-size: 25px;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 24%));
+}
+
+.rain-chance {
+  color: #78c8ff;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.hourly-item strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.daily-forecast h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.calendar-icon {
+  position: relative;
+  width: 13px;
+  height: 12px;
+  border: 1px solid currentcolor;
+  border-radius: 3px;
+}
+
+.calendar-icon::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentcolor;
+  content: '';
+}
+
+.daily-list {
+  padding: 0 18px;
+}
+
+.daily-row {
+  display: grid;
+  grid-template-columns: 44px 48px 28px minmax(86px, 1fr) 28px;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.daily-row:last-child {
+  border-bottom: 0;
+}
+
+.day-name {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.daily-condition {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.daily-icon {
+  font-size: 20px;
+}
+
+.low-temp,
+.high-temp {
+  color: rgb(255 255 255 / 58%);
+  text-align: right;
+}
+
+.high-temp {
+  color: #fff;
+}
+
+.temperature-track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 15%);
+}
+
+.temperature-range {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #78bfff, #a8d56f 48%, #ffd060 100%);
+  box-shadow: 0 0 8px rgb(123 194 255 / 22%);
+}
+
+.weather-footer {
+  display: grid;
+  grid-template-columns: 24px 1fr 30px;
+  align-items: center;
+  min-height: 48px;
+  padding: 2px 5px;
+  color: rgb(255 255 255 / 62%);
+  font-size: 12px;
+  text-align: center;
+}
+
+.weather-footer p {
+  margin: 0;
+}
+
+.weather-footer a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.footer-dot {
+  width: 5px;
+  height: 5px;
+  margin: auto;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 12%);
+}
+
+.weather-footer button {
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 76%);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media (min-width: 760px) {
+  .weather-shell {
+    padding-top: 54px;
+    padding-bottom: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-background {
+    display: none;
+  }
+
+  .weather-page {
+    background: linear-gradient(180deg, #425876, #0a1930 62%, #050d1b);
+  }
+}
+</style>
