@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { CityWeather } from '../types/weather'
+import { useTemperature } from '../../composables/useTemperature'
+import type { CityWeather } from '../../types/weather'
 
 const props = defineProps<{
   city: CityWeather
@@ -11,6 +12,8 @@ const emit = defineEmits<{
   'select-card': [city: CityWeather]
   'click-detail': [city: CityWeather]
 }>()
+
+const { formatTemperature } = useTemperature()
 
 const weatherIcon = computed(() => {
   const icons = {
@@ -43,8 +46,10 @@ const weatherIcon = computed(() => {
     </div>
 
     <div class="temperature">
-      <strong>{{ city.isLoaded ? `${city.temp}°` : '—' }}</strong>
-      <span v-if="city.isLoaded">최고 {{ city.high }}° · 최저 {{ city.low }}°</span>
+      <strong>{{ city.isLoaded ? formatTemperature(city.temp) : '—' }}</strong>
+      <span v-if="city.isLoaded">
+        최고 {{ formatTemperature(city.high) }} · 최저 {{ formatTemperature(city.low) }}
+      </span>
       <span v-else>실시간 날씨 조회 중</span>
     </div>
 
@@ -59,8 +64,9 @@ const weatherIcon = computed(() => {
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px 18px;
-  min-width: 245px;
+  gap: 10px 1 8px;
+  width: 100%;
+  min-width: 0;
   padding: 18px;
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 18px;
@@ -112,7 +118,7 @@ p {
 }
 
 h3 {
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -130,7 +136,7 @@ p,
 }
 
 .temperature strong {
-  font-size: 28px;
+  font-size: 21px;
   font-weight: 400;
   line-height: 1;
 }

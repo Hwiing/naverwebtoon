@@ -1,19 +1,24 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import cloudVideo from './assets/cloud.mp4'
-import rainVideo from './assets/rain.mp4'
-import sunVideo from './assets/sun.mp4'
-import BaseDashboardCard from './components/BaseDashboardCard.vue'
-import SearchBar from './components/SearchBar.vue'
-import WeatherCard from './components/WeatherCard.vue'
-import { mockForecasts } from './data/mockWeather'
-import { createLoadingCity, fetchLocationForecast } from './services/openMeteo'
+import { useRouter } from 'vue-router'
+import cloudVideo from '../assets/cloud.mp4'
+import rainVideo from '../assets/rain.mp4'
+import sunVideo from '../assets/sun.mp4'
+import BaseDashboardCard from '../components/exercise/BaseDashboardCard.vue'
+import SearchBar from '../components/exercise/SearchBar.vue'
+import WeatherCard from '../components/exercise/WeatherCard.vue'
+import { useTemperature } from '../composables/useTemperature'
+import { mockForecasts } from '../data/mockWeather'
+import { createLoadingCity, fetchLocationForecast } from '../services/openMeteo'
 import type {
   CityWeather,
   LocationForecast,
   WeatherCondition,
   WeatherLocation,
-} from './types/weather'
+} from '../types/weather'
+
+const router = useRouter()
+const { formatTemperature } = useTemperature()
 
 const searchQuery = ref('')
 const selectedCityId = ref('gyeonggi')
@@ -107,11 +112,7 @@ const selectCity = (city: CityWeather) => {
 }
 
 const showDetail = (city: CityWeather) => {
-  if (!city.isLoaded) return
-
-  window.alert(
-    `${city.source === 'mock' ? '[목업 데이터] ' : ''}${city.name}(${city.baseCity})의 현재 날씨는 ${city.status}, 기온은 ${city.temp}°입니다.\n최고 ${city.high}° · 최저 ${city.low}° · 강수확률 ${city.rainChance}%\n좌표 ${city.latitude}°, ${city.longitude}°`,
-  )
+  void router.push(`/weather/${city.id}`)
 }
 
 const loadWeather = async () => {
@@ -171,6 +172,7 @@ onBeforeUnmount(() => requestController?.abort())
         <div class="location-label">
           <span aria-hidden="true">⌖</span>
           {{ selectedCity.baseCity }}
+          
           <button
             v-if="selectedCity.source === 'open-meteo'"
             type="button"
@@ -182,11 +184,16 @@ onBeforeUnmount(() => requestController?.abort())
             ↻
           </button>
         </div>
+        <br/>
         <h1>{{ selectedCity.name }}</h1>
-        <p class="current-temperature">{{ selectedCity.isLoaded ? `${selectedCity.temp}°` : '—' }}</p>
+        <p class="current-temperature">
+          {{ selectedCity.isLoaded ? formatTemperature(selectedCity.temp) : '—' }}
+        </p>
+        <br/>
         <p class="condition">{{ selectedCity.status }}</p>
         <p v-if="selectedCity.isLoaded" class="high-low">
-          최고 {{ selectedCity.high }}° · 최저 {{ selectedCity.low }}°
+          최고 {{ formatTemperature(selectedCity.high) }} · 최저
+          {{ formatTemperature(selectedCity.low) }}
         </p>
         <p v-else class="high-low">Open-Meteo 연결 중</p>
       </header>
@@ -219,7 +226,7 @@ onBeforeUnmount(() => requestController?.abort())
               <span class="hour-time">{{ hour.time }}</span>
               <span class="hour-icon" aria-hidden="true">{{ hour.icon }}</span>
               <span class="rain-chance">{{ hour.rainChance }}%</span>
-              <strong>{{ hour.temp }}°</strong>
+              <strong>{{ formatTemperature(hour.temp) }}</strong>
             </div>
           </div>
           <p v-else class="loading-message">시간대별 예보를 준비하고 있습니다.</p>
@@ -241,7 +248,7 @@ onBeforeUnmount(() => requestController?.abort())
                 <span class="daily-icon" aria-hidden="true">{{ day.icon }}</span>
                 <span class="rain-chance">{{ day.rainChance }}%</span>
               </div>
-              <span class="low-temp">{{ day.low }}°</span>
+              <span class="low-temp">{{ formatTemperature(day.low) }}</span>
               <div class="temperature-track" aria-hidden="true">
                 <span
                   class="temperature-range"
@@ -251,7 +258,7 @@ onBeforeUnmount(() => requestController?.abort())
                   }"
                 ></span>
               </div>
-              <span class="high-temp">{{ day.high }}°</span>
+              <span class="high-temp">{{ formatTemperature(day.high) }}</span>
             </div>
           </div>
           <p v-else class="loading-message">10일 예보를 준비하고 있습니다.</p>
@@ -312,7 +319,8 @@ onBeforeUnmount(() => requestController?.abort())
   gap: 16px;
   width: min(100%, 480px);
   margin: 0 auto;
-  padding: max(36px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+  padding: max(92px, calc(env(safe-area-inset-top) + 76px)) 18px
+    max(26px, env(safe-area-inset-bottom));
 }
 
 .current-weather {
@@ -363,7 +371,7 @@ onBeforeUnmount(() => requestController?.abort())
 
 .current-weather h1 {
   margin: 0;
-  font-size: clamp(30px, 8vw, 38px);
+  font-size: clamp(22px, 5.6vw, 28px);
   font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 1.2;
@@ -371,7 +379,7 @@ onBeforeUnmount(() => requestController?.abort())
 
 .current-temperature {
   margin: -2px 0 -8px;
-  font-size: clamp(92px, 28vw, 126px);
+  font-size: clamp(74px, 19.5vw, 88px);
   font-weight: 400;
   letter-spacing: -0.075em;
   line-height: 1;
@@ -398,16 +406,29 @@ onBeforeUnmount(() => requestController?.abort())
 
 .city-results {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  overflow-x: auto;
+  max-height: 200px;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 2px 14px 3px;
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-color: rgb(255 255 255 / 24%) transparent;
+  scrollbar-width: thin;
+  scroll-snap-type: y proximity;
 }
 
-.city-results::-webkit-scrollbar,
 .hourly-list::-webkit-scrollbar {
   display: none;
+}
+
+.city-results::-webkit-scrollbar {
+  width: 5px;
+}
+
+.city-results::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 24%);
 }
 
 .empty-message {
@@ -525,6 +546,7 @@ onBeforeUnmount(() => requestController?.abort())
 .day-name {
   font-size: 15px;
   font-weight: 500;
+  text-align: center;
 }
 
 .daily-condition {
@@ -541,6 +563,7 @@ onBeforeUnmount(() => requestController?.abort())
 .high-temp {
   color: rgb(255 255 255 / 58%);
   text-align: right;
+  font-size : 10px
 }
 
 .high-temp {
@@ -604,7 +627,7 @@ onBeforeUnmount(() => requestController?.abort())
 
 @media (min-width: 760px) {
   .weather-shell {
-    padding-top: 54px;
+    padding-top: 104px;
     padding-bottom: 42px;
   }
 }
