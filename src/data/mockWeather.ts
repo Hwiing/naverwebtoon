@@ -1,5 +1,6 @@
 import type { DailyForecast, HourlyForecast, LocationForecast } from '../types/weather'
 
+// 반복되는 시간별 목업 객체를 입력 배열로부터 생성합니다.
 const createHourlyForecast = (
   icon: string,
   temperatures: number[],
@@ -15,6 +16,7 @@ const createHourlyForecast = (
   }))
 }
 
+// 최저·최고 기온을 비교해 각 날짜의 온도 막대 위치까지 계산합니다.
 const createDailyForecast = (
   icons: string[],
   lows: number[],
@@ -37,6 +39,7 @@ const createDailyForecast = (
   }))
 }
 
+// API 호출 없이 항상 표시할 뉴욕과 중국의 학습용 고정 예보입니다.
 export const mockForecasts: LocationForecast[] = [
   {
     city: {

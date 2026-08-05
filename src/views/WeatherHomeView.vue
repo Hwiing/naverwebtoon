@@ -20,16 +20,20 @@ import type {
 const router = useRouter()
 const { formatTemperature } = useTemperature()
 
+// 화면에서 직접 변하는 검색어, 선택 도시, 로딩·오류 상태입니다.
 const searchQuery = ref('')
 const selectedCityId = ref('gyeonggi')
 const selectedCityInfo = ref('실시간 날씨 정보를 불러오고 있습니다.')
 const isLoading = ref(false)
 const apiError = ref('')
+// 도시 ID를 key로 사용해 시간별·일별 예보를 빠르게 꺼낼 수 있게 저장합니다.
 const forecastByLocation = ref<Record<string, LocationForecast>>(
   Object.fromEntries(mockForecasts.map((forecast) => [forecast.city.id, forecast])),
 )
+// 새 요청이나 페이지 이탈 시 진행 중인 Axios 요청을 취소하기 위해 보관합니다.
 let requestController: AbortController | null = null
 
+// Open-Meteo에서 실시간으로 조회할 국내 지역과 기준 좌표입니다.
 const locations: WeatherLocation[] = [
   {
     id: 'gyeonggi',
@@ -54,11 +58,13 @@ const locations: WeatherLocation[] = [
   },
 ]
 
+// API 응답 전에는 로딩용 도시를, 해외 도시는 목업 데이터를 사용합니다.
 const weatherList = ref<CityWeather[]>([
   ...locations.map(createLoadingCity),
   ...mockForecasts.map((forecast) => forecast.city),
 ])
 
+// computed는 관련 ref가 바뀔 때 선택 도시를 자동으로 다시 계산합니다.
 const selectedCity = computed(() => {
   return weatherList.value.find((city) => city.id === selectedCityId.value) ?? weatherList.value[0]!
 })
@@ -68,6 +74,7 @@ const filteredWeatherList = computed(() => {
   return weatherList.value.filter((city) => city.name.includes(query))
 })
 
+// 선택된 도시의 날씨 상태에 따라 배경 영상을 교체합니다.
 const videoByCondition: Record<WeatherCondition, string> = {
   cloud: cloudVideo,
   rain: rainVideo,
@@ -76,10 +83,12 @@ const videoByCondition: Record<WeatherCondition, string> = {
 
 const backgroundVideo = computed(() => videoByCondition[selectedCity.value.condition])
 
+// 선택 도시의 예보 객체에서 템플릿이 사용할 배열만 안전하게 꺼냅니다.
 const selectedForecast = computed(() => forecastByLocation.value[selectedCityId.value])
 const hourlyForecast = computed(() => selectedForecast.value?.hourly ?? [])
 const dailyForecast = computed(() => selectedForecast.value?.daily ?? [])
 
+// 현재 상태와 이후 강수확률을 바탕으로 카드 상단 안내 문구를 만듭니다.
 const forecastNotice = computed(() => {
   if (!selectedCity.value.isLoaded) return 'Open-Meteo에서 예보를 불러오는 중입니다'
   if (selectedCity.value.condition === 'rain') return '현재 비가 내리고 있습니다'
@@ -96,6 +105,7 @@ const lastUpdatedLabel = computed(() => {
   return `${time} 기준 업데이트`
 })
 
+// 학습용 watch 예시: 상태 안내 문구가 바뀔 때마다 콘솔에 기록합니다.
 watch(selectedCityInfo, (newInfo) => {
   console.log(`👁️ [watch 감지] 상태 바 문구가 업데이트되었습니다 -> "${newInfo}"`)
 })
@@ -104,6 +114,7 @@ const updateSearchQuery = (value: string) => {
   searchQuery.value = value
 }
 
+// 자식 WeatherCard가 올려보낸 도시를 선택하고 화면을 상단으로 이동합니다.
 const selectCity = (city: CityWeather) => {
   selectedCityId.value = city.id
   selectedCityInfo.value = `${city.name}의 날씨로 변경되었습니다.`
@@ -115,7 +126,9 @@ const showDetail = (city: CityWeather) => {
   void router.push(`/weather/${city.id}`)
 }
 
+// 세 지역을 동시에 요청하고, 성공한 지역만 화면 데이터에 반영합니다.
 const loadWeather = async () => {
+  // 중복 호출이 시작되면 이전 요청을 중단해 늦은 응답이 새 상태를 덮지 않게 합니다.
   requestController?.abort()
   const controller = new AbortController()
   requestController = controller
@@ -128,6 +141,7 @@ const loadWeather = async () => {
   if (controller.signal.aborted) return
   const failedLocations: string[] = []
 
+  // allSettled를 사용했으므로 일부 지역 실패와 성공을 각각 처리할 수 있습니다.
   results.forEach((result, index) => {
     const location = locations[index]!
     if (result.status === 'fulfilled') {
@@ -148,6 +162,7 @@ const loadWeather = async () => {
   isLoading.value = false
 }
 
+// 화면 진입 시 데이터를 받고, 이탈 시 아직 진행 중인 네트워크 요청을 정리합니다.
 onMounted(loadWeather)
 onBeforeUnmount(() => requestController?.abort())
 </script>

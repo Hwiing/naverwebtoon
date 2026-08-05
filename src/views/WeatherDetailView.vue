@@ -9,11 +9,14 @@ import { useTemperature } from '../composables/useTemperature'
 import { cityDetailMocks, type CityDetailMock } from '../data/cityDetailMocks'
 import type { WeatherCondition } from '../types/weather'
 
+// route는 현재 URL 정보를 읽고, router는 다른 URL로 이동할 때 사용합니다.
 const route = useRoute()
 const router = useRouter()
 const { formatTemperature } = useTemperature()
+// URL에 해당하는 도시가 없을 수도 있으므로 null을 허용합니다.
 const city = ref<CityDetailMock | null>(null)
 
+// 날씨 상태와 로컬 배경 영상의 대응 관계입니다.
 const videoByCondition: Record<WeatherCondition, string> = {
   cloud: cloudVideo,
   rain: rainVideo,
@@ -24,6 +27,7 @@ const backgroundVideo = computed(() => {
   return city.value ? videoByCondition[city.value.condition] : cloudVideo
 })
 
+// /weather/:cityId의 cityId로 목업 목록에서 상세 도시를 찾습니다.
 const selectCityFromRoute = () => {
   const cityId = String(route.params.cityId ?? '')
   city.value = cityDetailMocks.find((item) => item.id === cityId) ?? null
@@ -33,6 +37,7 @@ const goToDashboard = () => {
   void router.push('/')
 }
 
+// 첫 진입뿐 아니라 같은 화면에서 cityId만 바뀌는 경우에도 도시를 다시 선택합니다.
 onMounted(selectCityFromRoute)
 watch(() => route.params.cityId, selectCityFromRoute)
 </script>

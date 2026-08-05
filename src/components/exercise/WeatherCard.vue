@@ -3,11 +3,13 @@ import { computed } from 'vue'
 import { useTemperature } from '../../composables/useTemperature'
 import type { CityWeather } from '../../types/weather'
 
+// 카드가 표시할 도시 객체와 현재 선택 여부를 부모로부터 받습니다.
 const props = defineProps<{
   city: CityWeather
   selected: boolean
 }>()
 
+// 카드 선택과 상세보기는 서로 다른 이벤트로 부모에게 알립니다.
 const emit = defineEmits<{
   'select-card': [city: CityWeather]
   'click-detail': [city: CityWeather]
@@ -15,6 +17,7 @@ const emit = defineEmits<{
 
 const { formatTemperature } = useTemperature()
 
+// API의 condition 값을 화면에 표시할 날씨 아이콘으로 변환합니다.
 const weatherIcon = computed(() => {
   const icons = {
     sun: '☀️',

@@ -14,6 +14,7 @@ import {
 } from 'element-plus'
 import mountainVideo from '../assets/mountain.mp4'
 
+// 회원가입 폼이 보관하는 모든 필드의 TypeScript 자료형입니다.
 interface SignupForm {
   name: string
   email: string
@@ -26,6 +27,7 @@ interface SignupForm {
 const formRef = ref<FormInstance>()
 const isSubmitting = ref(false)
 
+// reactive를 사용해 여러 입력 필드를 하나의 반응형 객체로 관리합니다.
 const form = reactive<SignupForm>({
   name: '',
   email: '',
@@ -35,6 +37,7 @@ const form = reactive<SignupForm>({
   agree: false,
 })
 
+// Element Plus가 입력 시점마다 확인할 유효성 검사 규칙입니다.
 const rules = reactive<FormRules<SignupForm>>({
   name: [
     { required: true, message: '이름을 입력해 주세요.', trigger: 'blur' },
@@ -69,6 +72,8 @@ const rules = reactive<FormRules<SignupForm>>({
   ],
 })
 
+// 모든 규칙을 통과했을 때만 가입 완료 메시지를 보여주고 폼을 초기화합니다.
+// 현재는 서버가 없으므로 0.5초 대기만 넣은 목업 제출 동작입니다.
 const submitForm = async () => {
   if (!formRef.value) return
 

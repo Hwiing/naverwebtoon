@@ -3,9 +3,12 @@ import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useConfigStore } from '../../stores/configStore'
 
+// Pinia 저장소를 사용하므로 어느 페이지에서 눌러도 같은 unit 상태가 변경됩니다.
 const configStore = useConfigStore()
+// storeToRefs는 구조 분해 후에도 unit의 반응성을 유지해 줍니다.
 const { unit } = storeToRefs(configStore)
 
+// 현재 단위의 반대 동작을 버튼의 접근성 설명으로 제공합니다.
 const toggleLabel = computed(() => {
   return unit.value === 'celsius' ? '화씨 단위로 변경' : '섭씨 단위로 변경'
 })

@@ -14,6 +14,7 @@ import mountainVideo from '../assets/maple.mp4'
 type BillingCycle = 'monthly' | 'yearly'
 type PlanId = 'daily' | 'weekly' | 'pro'
 
+// 구독 상품 하나가 반드시 가져야 하는 데이터 구조입니다.
 interface NewsletterPlan {
   id: PlanId
   name: string
@@ -26,6 +27,7 @@ interface NewsletterPlan {
 
 const billingCycle = ref<BillingCycle>('monthly')
 const selectedPlanId = ref<PlanId>('weekly')
+// 실제 <video> DOM에 접근해 재생 속도를 바꾸기 위한 템플릿 ref입니다.
 const backgroundVideo = ref<HTMLVideoElement | null>(null)
 
 const slowDownVideo = () => {
@@ -37,6 +39,7 @@ const slowDownVideo = () => {
   }
 }
 
+// 서버가 없는 현재 단계에서는 상품 목록을 목업 데이터로 관리합니다.
 const plans: NewsletterPlan[] = [
   {
     id: 'daily',
@@ -70,6 +73,7 @@ const yearlySaving = computed(() => {
   return selectedPlan ? selectedPlan.monthlyPrice * 2 : 0
 })
 
+// 연간 결제는 10개월 가격으로 12개월을 이용하는 월 환산 금액을 표시합니다.
 const displayPrice = (plan: NewsletterPlan) => {
   if (billingCycle.value === 'yearly') {
     return Math.round((plan.monthlyPrice * 10) / 12 / 100) * 100
@@ -82,6 +86,7 @@ const selectPlan = (planId: PlanId) => {
   selectedPlanId.value = planId
 }
 
+// 실제 결제 대신 선택 결과를 Element Plus 메시지로 확인하는 학습용 동작입니다.
 const subscribe = (plan: NewsletterPlan) => {
   selectedPlanId.value = plan.id
   const cycle = billingCycle.value === 'monthly' ? '월간' : '연간'
@@ -111,9 +116,9 @@ const subscribe = (plan: NewsletterPlan) => {
     <div class="products-shell">
       <header class="products-header">
         <p class="eyebrow">WEATHER NEWSLETTER</p>
-        <h1>날씨를 읽는 습관을<br />하나의 상품으로.</h1>
+        <h1>날씨를 매일 마주하며<br />일상으로.</h1>
         <p class="description">
-          필요한 빈도와 정보의 깊이를 선택하세요. 언제든 다른 상품으로 변경하거나
+          언제든 다른 상품으로 변경하거나
           구독을 멈출 수 있습니다.
         </p>
 

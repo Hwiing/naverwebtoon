@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// 존재하지 않는 URL에서 RouterLink로 새로고침 없이 대시보드로 돌아갑니다.
 import { RouterLink } from 'vue-router'
 </script>
 

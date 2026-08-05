@@ -1,12 +1,15 @@
 <script setup lang="ts">
+// 부모가 가진 검색어를 props로 받아 input에 표시합니다.
 defineProps<{
   searchQuery: string
 }>()
 
+// 입력값은 자식이 직접 바꾸지 않고 update-search 이벤트로 부모에게 전달합니다.
 const emit = defineEmits<{
   'update-search': [newSearchQuery: string]
 }>()
 
+// 브라우저의 input 이벤트에서 현재 문자열만 꺼내 부모에게 올려보냅니다.
 const handleInput = (event: Event) => {
   emit('update-search', (event.target as HTMLInputElement).value)
 }

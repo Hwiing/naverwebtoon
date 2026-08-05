@@ -1,5 +1,6 @@
 import type { WeatherCondition } from '../types/weather'
 
+// 상세 페이지 한 곳에서 표시할 도시 기상 정보의 구조입니다.
 export interface CityDetailMock {
   id: string
   name: string
@@ -20,6 +21,7 @@ export interface CityDetailMock {
   summary: string
 }
 
+// route의 cityId와 id를 비교해 선택하는 학습용 상세 데이터입니다.
 export const cityDetailMocks: CityDetailMock[] = [
   {
     id: 'gyeonggi',

@@ -5,14 +5,17 @@ import BaseDashboardCard from '../components/exercise/BaseDashboardCard.vue'
 import nightVideo from '../assets/night.mp4'
 
 const router = useRouter()
+// 템플릿의 배경 video 요소를 가리키는 반응형 참조입니다.
 const backgroundVideo = ref<HTMLVideoElement | null>(null)
 
+// 영상 메타데이터가 준비된 뒤 기본 속도의 절반으로 재생합니다.
 const slowDownVideo = () => {
   if (backgroundVideo.value) {
     backgroundVideo.value.playbackRate = 0.5
   }
 }
 
+// Router를 이용하면 전체 페이지를 새로고침하지 않고 홈으로 이동합니다.
 const goToDashboard = () => {
   void router.push('/')
 }
@@ -41,7 +44,7 @@ const goToDashboard = () => {
         <p class="eyebrow">ABOUT THE PROJECT</p>
         <h1>날씨를 더 SKALA하게<br />바라보는 방법</h1>
         <p class="description">
-          SKALA Weather는 실시간 지역 날씨와 학습용 목업 데이터를 하나의 모바일
+          SKALA Weather는 실시간 지역 날씨를
           대시보드에서 탐색하는 Vue 프로젝트입니다.
         </p>
       </header>

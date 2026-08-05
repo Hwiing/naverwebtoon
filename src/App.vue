@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// App.vue는 모든 페이지가 공유하는 내비게이션과 페이지 출력 영역을 담당합니다.
 import { RouterLink, RouterView } from 'vue-router'
 import UnitToggler from './components/exercise/UnitToggler.vue'
 </script>
