@@ -31,10 +31,16 @@ function scrollToTop() {
       : "smooth",
   });
 }
+
+function focusMain() {
+  document.getElementById("main-content")?.focus();
+}
 </script>
 
 <template>
-  <a class="skip-link" href="#main-content">본문 바로가기</a>
+  <a class="skip-link" href="#main-content" @click.prevent="focusMain"
+    >본문 바로가기</a
+  >
   <header class="site-header">
     <div class="header-inner page-width">
       <RouterLink to="/" class="brand" aria-label="Hwiing 포트폴리오 홈"
