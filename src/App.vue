@@ -47,14 +47,13 @@ function focusMain() {
         ><span class="brand-en">HWIING</span
         ><span class="brand-ko">포트폴리오</span></RouterLink
       >
-      <span class="header-caption">AI · ML 프로젝트 모음</span>
       <form class="search-form" role="search" @submit.prevent="submitSearch">
         <label class="sr-only" for="project-search">프로젝트 검색</label>
         <input
           id="project-search"
           v-model="search"
           type="search"
-          placeholder="프로젝트, 기술로 검색해 보세요"
+          placeholder="프로젝트 · 기술 검색"
           autocomplete="off"
         />
         <button type="submit" aria-label="검색">
@@ -95,7 +94,6 @@ function focusMain() {
         :aria-current="route.name === project.id ? 'page' : undefined"
         >{{ project.shortTitle }}</RouterLink
       >
-      <span class="nav-edition">PORTFOLIO <b>2026</b></span>
     </nav>
   </div>
   <main id="main-content" tabindex="-1"><RouterView /></main>
@@ -110,14 +108,12 @@ function focusMain() {
         >GitHub 저장소</a
       ><button type="button" @click="scrollToTop">맨 위로 ↑</button>
     </div>
-    <p>네이버웹툰의 화면 구성에서 영감을 받은 개인 포트폴리오입니다.</p>
     <div class="footer-bottom">
-      <span>© 2026 Hwiing. Built with curiosity.</span
-      ><a
+      <a
         :href="`${baseUrl}fonts/OFL.txt`"
         target="_blank"
         rel="noopener noreferrer"
-        >글꼴: 네이버 마루부리</a
+        >마루부리 라이선스</a
       >
     </div>
   </footer>

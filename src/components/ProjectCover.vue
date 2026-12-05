@@ -10,11 +10,7 @@ defineProps<{ project: Project; compact?: boolean }>();
     :class="[project.id, { compact }]"
     aria-hidden="true"
   >
-    <div class="cover-topline">
-      <span>PROJECT</span><span>{{ project.category }}</span>
-    </div>
     <div class="cover-heading">
-      <span class="cover-kicker">{{ project.coverEnglish }}</span>
       <strong
         ><span v-for="line in project.coverTitle" :key="line">{{
           line
@@ -131,10 +127,6 @@ defineProps<{ project: Project; compact?: boolean }>();
       <div class="vessel-match">
         <span class="tiny-check">✓</span> MATCH FOUND
       </div>
-    </div>
-
-    <div class="cover-bottom">
-      <span class="cover-mark">H.</span>
     </div>
   </div>
 </template>
