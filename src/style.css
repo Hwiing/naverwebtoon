@@ -431,6 +431,7 @@ html {
   gap: 8px;
 }
 .cover-mark {
+  margin-left: auto;
   font:
     900 20px Arial,
     sans-serif;
@@ -2548,8 +2549,8 @@ html {
     white-space: nowrap;
   }
   .handwritten {
-    font-size: 15px;
-    line-height: 1.8;
+    font-size: 13px;
+    line-height: 1.65;
     letter-spacing: 1px;
     margin-top: 6px;
   }
@@ -2943,9 +2944,9 @@ html {
     padding: 8px 10px;
   }
   .detail-cover .handwritten {
-    font-size: 17px;
+    font-size: 15px;
     margin-top: 6px;
-    line-height: 1.8;
+    line-height: 1.6;
   }
   .detail-cover .recognition-tag {
     font-size: 7px;

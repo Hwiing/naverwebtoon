@@ -131,12 +131,10 @@ defineProps<{ project: Project; compact?: boolean }>();
       <div class="vessel-match">
         <span class="tiny-check">✓</span> MATCH FOUND
       </div>
-      <div class="vessel-coordinates">NAME · TONNAGE · DIMENSIONS</div>
     </div>
 
     <div class="cover-bottom">
-      <span>{{ project.service }}</span
-      ><span class="cover-mark">H.</span>
+      <span class="cover-mark">H.</span>
     </div>
   </div>
 </template>
