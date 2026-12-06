@@ -40,59 +40,61 @@ function focusMain() {
   <a class="skip-link" href="#main-content" @click.prevent="focusMain"
     >본문 바로가기</a
   >
-  <header class="site-header">
-    <div class="header-inner page-width">
-      <RouterLink to="/" class="brand" aria-label="HWIING 홈"
-        ><span class="brand-en">HWIING</span></RouterLink
-      >
-      <form class="search-form" role="search" @submit.prevent="submitSearch">
-        <label class="sr-only" for="project-search">프로젝트 검색</label>
-        <input
-          id="project-search"
-          v-model="search"
-          type="search"
-          placeholder="프로젝트 · 기술 검색"
-          autocomplete="off"
-        />
-        <button type="submit" aria-label="검색">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="10.5" cy="10.5" r="7" />
-            <path d="m16 16 5 5" />
-          </svg>
-        </button>
-      </form>
-      <a
-        class="github-header"
-        href="https://github.com/Hwiing"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Hwiing GitHub 새 창에서 열기"
-        ><svg viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.73.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"
-          /></svg
-        ><span>GitHub</span></a
-      >
+  <div class="site-masthead">
+    <header class="site-header">
+      <div class="header-inner page-width">
+        <RouterLink to="/" class="brand" aria-label="HWIING 홈"
+          ><span class="brand-en">HWIING</span></RouterLink
+        >
+        <form class="search-form" role="search" @submit.prevent="submitSearch">
+          <label class="sr-only" for="project-search">프로젝트 검색</label>
+          <input
+            id="project-search"
+            v-model="search"
+            type="search"
+            placeholder="프로젝트 · 기술 검색"
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="검색">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="10.5" cy="10.5" r="7" />
+              <path d="m16 16 5 5" />
+            </svg>
+          </button>
+        </form>
+        <a
+          class="github-header"
+          href="https://github.com/Hwiing"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Hwiing GitHub 새 창에서 열기"
+          ><svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.73.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"
+            /></svg
+          ><span>GitHub</span></a
+        >
+      </div>
+    </header>
+    <div class="nav-wrap">
+      <nav class="main-nav page-width" aria-label="메인 메뉴">
+        <RouterLink
+          to="/"
+          class="home-tab"
+          :class="{ selected: route.name === 'home' }"
+          :aria-current="route.name === 'home' ? 'page' : undefined"
+          >홈</RouterLink
+        >
+        <RouterLink
+          v-for="project in projects"
+          :key="project.id"
+          :to="`/projects/${project.id}`"
+          :class="{ selected: route.name === project.id }"
+          :aria-current="route.name === project.id ? 'page' : undefined"
+          >{{ project.shortTitle }}</RouterLink
+        >
+      </nav>
     </div>
-  </header>
-  <div class="nav-wrap">
-    <nav class="main-nav page-width" aria-label="메인 메뉴">
-      <RouterLink
-        to="/"
-        class="home-tab"
-        :class="{ selected: route.name === 'home' }"
-        :aria-current="route.name === 'home' ? 'page' : undefined"
-        >홈</RouterLink
-      >
-      <RouterLink
-        v-for="project in projects"
-        :key="project.id"
-        :to="`/projects/${project.id}`"
-        :class="{ selected: route.name === project.id }"
-        :aria-current="route.name === project.id ? 'page' : undefined"
-        >{{ project.shortTitle }}</RouterLink
-      >
-    </nav>
   </div>
   <main id="main-content" tabindex="-1"><RouterView /></main>
   <footer class="site-footer page-width">

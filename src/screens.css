@@ -180,9 +180,6 @@
   word-break: keep-all;
   margin: -5px 0 26px;
 }
-.detail-nav {
-  gap: 29px;
-}
 .case-links {
   align-self: center;
 }
@@ -205,7 +202,6 @@
 .next-case > span {
   color: #425246;
 }
-.detail-nav button,
 .implementation-grid p,
 .research-table td {
   color: #28392f;
@@ -322,13 +318,6 @@
   }
   .project-context {
     font-size: 11px;
-  }
-  .detail-nav {
-    gap: 0;
-    justify-content: space-between;
-  }
-  .detail-nav button {
-    font-size: 12px;
   }
   .service-gallery {
     margin-top: 24px;

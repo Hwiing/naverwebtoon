@@ -14,11 +14,6 @@ const nextProject = computed(
       (projects.findIndex((item) => item.id === props.id) + 1) % projects.length
     ]!,
 );
-const sections = [
-  { id: "problem", label: "문제 정의" },
-  { id: "implementation", label: "구현 과정" },
-  { id: "results", label: "실험 결과" },
-];
 const baseUrl = import.meta.env.BASE_URL;
 const serviceName = computed(
   () =>
@@ -35,14 +30,6 @@ const screenshots = computed(() => {
     ];
   return [{ file: `${props.id}.png`, alt: `${serviceName.value} 서비스 화면` }];
 });
-function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "instant"
-      : "smooth",
-    block: "start",
-  });
-}
 </script>
 
 <template>
@@ -64,16 +51,6 @@ function scrollToSection(id: string) {
         ><RouterLink to="/">전체 프로젝트</RouterLink>
       </div>
     </header>
-    <nav class="detail-nav" aria-label="프로젝트 목차">
-      <button
-        v-for="section in sections"
-        :key="section.id"
-        type="button"
-        @click="scrollToSection(section.id)"
-      >
-        {{ section.label }}
-      </button>
-    </nav>
     <section id="problem" class="problem-section">
       <h2><span class="section-highlight">문제 정의</span></h2>
       <p v-if="project.context" class="project-context">

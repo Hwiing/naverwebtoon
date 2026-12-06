@@ -125,14 +125,6 @@
 .case-links > a:hover {
   text-decoration: underline;
 }
-.detail-nav {
-  gap: 32px;
-  min-height: 56px;
-}
-.detail-nav button {
-  font-size: 14px;
-  padding: 18px 0;
-}
 .interactive-section,
 .research-section,
 .implementation-section {
@@ -1340,15 +1332,6 @@ textarea:focus {
     font-size: 12px;
     padding: 0;
     margin-top: 19px;
-  }
-  .detail-nav {
-    gap: 25px;
-    justify-content: flex-start;
-    min-height: 52px;
-  }
-  .detail-nav button {
-    font-size: 12px;
-    padding: 16px 0;
   }
   .interactive-section,
   .research-section,
