@@ -4,7 +4,7 @@
 
 | 페이지      | 내용                              | 경로                   |
 | ----------- | --------------------------------- | ---------------------- |
-| 메인        | 프로젝트 검색·화면 썸네일         | `/#/`                  |
+| 메인        | 프로젝트 검색·포스터 썸네일       | `/#/`                  |
 | 자연어 검색 | 학습 과정·실험 지표·운영 화면 1장 | `/#/projects/dongne`   |
 | 손글씨 인식 | 모델 개선·실험 지표·운영 화면 2장 | `/#/projects/nonhee`   |
 | 정보 구조화 | 구현 과정·실험 지표·화면 캡처     | `/#/projects/evidence` |
@@ -39,6 +39,7 @@ npm run preview
 - `src/lib/`: 브라우저에서 실행되는 검색·CER·근거 선택·선박 매칭.
 - `showcases/`: 세 서비스의 기존 프론트 컴포넌트와 브라우저 예시 데이터 연결.
 - `public/screenshots/`: 서비스 화면 및 선박 매칭 화면 캡처.
+- `public/covers/`: 사용자가 제공한 프로젝트별 메인 포스터.
 - `src/components/ServiceExperience.vue`: 서비스 화면 iframe과 별도 화면 링크.
 - `src/components/demos/`: 검색·CER·구조화 비교와 선박 매칭 UI.
 - `src/components/ResearchResults.vue`: 핵심 실험 지표·모델 구조도.

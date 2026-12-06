@@ -14,25 +14,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   transition: transform 0.25s ease;
 }
 .project-card:hover .project-snapshot img {
   transform: scale(1.015);
-}
-.snapshot-dongne img {
-  object-position: right top;
-}
-.snapshot-nonhee img {
-  object-fit: contain;
-  object-position: center;
-  padding: 12px;
-  background: #fff;
-}
-.snapshot-vessel img {
-  object-fit: contain;
-  object-position: center;
-  background: #00132d;
 }
 .project-card .card-title {
   margin-top: 16px;

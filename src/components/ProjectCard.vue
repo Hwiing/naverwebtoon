@@ -10,8 +10,8 @@ const baseUrl = import.meta.env.BASE_URL;
       <img
         :src="`${baseUrl}${project.thumbnail ?? `screenshots/${project.id}.png`}`"
         :alt="project.thumbnailAlt ?? `${project.service} 실사용 화면`"
-        width="1440"
-        height="1000"
+        width="1086"
+        height="1448"
       />
     </div>
     <div class="card-title">
