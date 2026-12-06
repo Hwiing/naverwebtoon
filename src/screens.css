@@ -62,6 +62,16 @@
 .footer-top {
   margin-bottom: 0;
 }
+.main-nav > a.selected,
+.main-nav > a:hover {
+  color: #006b32;
+}
+.main-nav > a.home-tab.selected {
+  color: #06321c;
+}
+.search-form input::placeholder {
+  color: #626b64;
+}
 .problem-section {
   scroll-margin-top: 80px;
   padding: 32px 0 38px;
@@ -74,7 +84,7 @@
 }
 .problem-section > p:not(.project-context) {
   max-width: 1040px;
-  color: #687a5e;
+  color: #28392f;
   font-size: 16px;
   line-height: 2.1;
   margin-top: 19px;
@@ -82,7 +92,7 @@
 }
 .project-context {
   font-size: 12px;
-  color: #8d9a80;
+  color: #425246;
   margin-top: 15px;
   line-height: 1.8;
 }
@@ -93,13 +103,11 @@
   overflow: hidden;
   background: #f8faf5;
 }
-.service-snapshot > img {
+.service-snapshot img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 790px;
-  object-fit: cover;
-  object-position: top;
+  cursor: zoom-in;
 }
 .service-experience {
   border: 1px solid #dce5d5;
@@ -162,7 +170,7 @@
   font-size: 15px;
   line-height: 2;
   max-width: 1060px;
-  color: #738568;
+  color: #28392f;
   word-break: keep-all;
   margin: -5px 0 26px;
 }
@@ -175,6 +183,83 @@
 .case-summary {
   max-width: 840px;
 }
+.section-highlight {
+  padding: 0 0.14em;
+  background: linear-gradient(
+    transparent 48%,
+    #d1f69c 48% 94%,
+    transparent 94%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.case-service,
+.case-links,
+.research-metrics span,
+.next-case > span {
+  color: #425246;
+}
+.detail-nav button,
+.implementation-grid p,
+.research-table td {
+  color: #28392f;
+}
+.implementation-grid p {
+  font-size: 15px;
+}
+.implementation-grid > div {
+  border-color: #b4c9ae;
+}
+.research-metrics {
+  border-color: #b8cbb4;
+}
+.research-metrics strong {
+  color: #07552c;
+}
+.research-metrics span {
+  font-size: 13px;
+}
+.study-tabs > button {
+  color: #46514b;
+}
+.study-tabs > button.active {
+  color: #07552c;
+  font-weight: 700;
+}
+.study-condition,
+.study-footnote p,
+.chart-row > span,
+.chart-row > strong {
+  color: #46554b;
+}
+.study-condition,
+.study-footnote p {
+  font-size: 13px;
+}
+.research-table th {
+  color: #23392b;
+  background: #edf3e8;
+  font-size: 13px;
+}
+.research-table td,
+.research-table td:first-child {
+  font-size: 13px;
+}
+.bar-track i {
+  background: #52854b;
+}
+.chart-row:last-child .bar-track i {
+  background: #00853e;
+}
+.site-footer,
+.footer-top button,
+.footer-brand {
+  color: #4a584d;
+}
+.next-case > strong {
+  color: #146333;
+  font-weight: 700;
+}
 @media (max-width: 850px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -183,7 +268,7 @@
   .service-experience iframe {
     height: 920px;
   }
-  .service-snapshot > img {
+  .service-snapshot img {
     max-height: none;
   }
   .case-header h1 {
@@ -242,7 +327,7 @@
   .service-snapshot {
     margin-top: 24px;
   }
-  .service-snapshot > img {
+  .service-snapshot img {
     height: auto;
   }
   .service-window-bar {

@@ -1,14 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { Component } from "vue";
 import { projects } from "../data/projects";
 import { research } from "../data/research";
 import ResearchResults from "../components/ResearchResults.vue";
-import SearchDemo from "../components/demos/SearchDemo.vue";
-import OcrDemo from "../components/demos/OcrDemo.vue";
-import EvidenceDemo from "../components/demos/EvidenceDemo.vue";
-import VesselDemo from "../components/demos/VesselDemo.vue";
-import ServiceExperience from "../components/ServiceExperience.vue";
 
 const props = defineProps<{ id: string }>();
 const project = computed(() => projects.find((item) => item.id === props.id)!);
@@ -19,17 +13,10 @@ const nextProject = computed(
       (projects.findIndex((item) => item.id === props.id) + 1) % projects.length
     ]!,
 );
-const demos: Record<string, Component> = {
-  dongne: SearchDemo,
-  nonhee: OcrDemo,
-  evidence: EvidenceDemo,
-  vessel: VesselDemo,
-};
 const sections = [
   { id: "problem", label: "문제 정의" },
   { id: "implementation", label: "구현 과정" },
   { id: "results", label: "실험 결과" },
-  { id: "demo", label: "기능 체험" },
 ];
 const baseUrl = import.meta.env.BASE_URL;
 const serviceName = computed(
@@ -38,14 +25,15 @@ const serviceName = computed(
       props.id as "dongne" | "nonhee" | "evidence"
     ] ?? "HarborAI",
 );
-const technicalTitle = computed(
-  () =>
-    ({
-      dongne: "검색 조건과 결과 직접 비교",
-      nonhee: "전사 오류와 CER 직접 비교",
-      evidence: "구조화한 근거와 입력량 비교",
-    })[props.id as "dongne" | "nonhee" | "evidence"],
-);
+const screenshots = computed(() => {
+  if (props.id === "vessel") return [];
+  if (props.id === "nonhee")
+    return [
+      { file: "nonhee-upload.png", alt: "논희 원고 사진 등록 화면" },
+      { file: "nonhee.png", alt: "논희 맞춤법 검사 결과 화면" },
+    ];
+  return [{ file: `${props.id}.png`, alt: `${serviceName.value} 서비스 화면` }];
+});
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -62,7 +50,6 @@ function scrollToSection(id: string) {
       <div>
         <p class="case-service">{{ project.service }}</p>
         <h1>{{ project.title }}</h1>
-        <p class="case-summary">{{ project.summary }}</p>
       </div>
       <div class="case-links">
         <a :href="record.repository" target="_blank" rel="noopener noreferrer"
@@ -87,44 +74,40 @@ function scrollToSection(id: string) {
       </button>
     </nav>
     <section id="problem" class="problem-section">
-      <h2>문제 정의</h2>
+      <h2><span class="section-highlight">문제 정의</span></h2>
       <p v-if="project.context" class="project-context">
         {{ project.context }}
       </p>
       <p>{{ project.problem }}</p>
     </section>
     <section id="implementation" class="implementation-section">
-      <h2>구현 과정</h2>
+      <h2><span class="section-highlight">구현 과정</span></h2>
       <div class="implementation-grid">
         <div v-for="step in project.steps" :key="step.title">
           <h3>{{ step.title }}</h3>
           <p>{{ step.body }}</p>
         </div>
       </div>
-      <figure v-if="id !== 'vessel'" class="service-snapshot">
-        <img
-          :src="`${baseUrl}screenshots/${id}.png`"
-          :alt="`${serviceName} 서비스 화면`"
-          width="1440"
-          height="1000"
-          loading="lazy"
-        />
+      <figure
+        v-for="shot in screenshots"
+        :key="shot.file"
+        class="service-snapshot"
+      >
+        <a
+          :href="`${baseUrl}screenshots/${shot.file}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`${shot.alt} 원본 보기`"
+        >
+          <img
+            :src="`${baseUrl}screenshots/${shot.file}`"
+            :alt="shot.alt"
+            loading="lazy"
+          />
+        </a>
       </figure>
     </section>
     <ResearchResults :research="record" :key="id" />
-    <section id="demo" class="interactive-section">
-      <div class="demo-section-heading">
-        <h2>기능 체험</h2>
-        <span class="demo-mode">예시 데이터</span>
-      </div>
-      <template v-if="id !== 'vessel'"
-        ><ServiceExperience :id="id" :name="serviceName" />
-        <details class="technical-demo">
-          <summary>{{ technicalTitle }}</summary>
-          <component :is="demos[id]" :key="id" /></details
-      ></template>
-      <VesselDemo v-else />
-    </section>
     <RouterLink :to="`/projects/${nextProject.id}`" class="next-case"
       ><span>다음 프로젝트</span
       ><strong>{{ nextProject.shortTitle }}</strong></RouterLink

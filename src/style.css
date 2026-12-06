@@ -14,13 +14,13 @@
 }
 :root {
   font-family: MaruBuri, Georgia, serif;
-  color: #20221f;
+  color: #171b18;
   background: #fff;
   font-synthesis: none;
   --green: #00dc64;
   --dark-green: #006f38;
-  --muted: #777d77;
-  --line: #e8ebe6;
+  --muted: #4d5750;
+  --line: #d5ddd6;
   --page: 1488px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -77,7 +77,7 @@ svg {
   background: #b1f5ce;
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 90px;
 }
 .page-width {

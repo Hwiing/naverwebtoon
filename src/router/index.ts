@@ -16,8 +16,9 @@ const router = createRouter({
     })),
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],
-  scrollBehavior(_to, _from, savedPosition) {
-    return savedPosition ?? { top: 0 };
+  scrollBehavior(to, from, savedPosition) {
+    if (to.fullPath === from.fullPath) return false;
+    return { ...(savedPosition ?? { top: 0 }), behavior: "instant" };
   },
 });
 
