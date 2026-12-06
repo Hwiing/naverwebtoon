@@ -6,7 +6,7 @@ const baseUrl = import.meta.env.BASE_URL;
 
 <template>
   <RouterLink class="project-card" :to="`/projects/${project.id}`"
-    ><div class="project-snapshot">
+    ><div class="project-snapshot" :class="`snapshot-${project.id}`">
       <img
         :src="`${baseUrl}screenshots/${project.id}.png`"
         :alt="`${project.service} ${project.id === 'vessel' ? '선박 매칭 체험' : '실사용'} 화면`"
@@ -18,7 +18,5 @@ const baseUrl = import.meta.env.BASE_URL;
       <h3>{{ project.shortTitle }}</h3>
     </div>
     <p class="card-metric">{{ project.metric }}</p>
-    <p class="card-summary">{{ project.summary }}</p>
-    <span class="card-try">체험하기</span></RouterLink
-  >
+  </RouterLink>
 </template>

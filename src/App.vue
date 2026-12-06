@@ -6,7 +6,6 @@ import { projects } from "./data/projects";
 const route = useRoute();
 const router = useRouter();
 const search = ref("");
-const baseUrl = import.meta.env.BASE_URL;
 
 watch(
   () => route.query.q,
@@ -43,9 +42,8 @@ function focusMain() {
   >
   <header class="site-header">
     <div class="header-inner page-width">
-      <RouterLink to="/" class="brand" aria-label="Hwiing 포트폴리오 홈"
-        ><span class="brand-en">HWIING</span
-        ><span class="brand-ko">포트폴리오</span></RouterLink
+      <RouterLink to="/" class="brand" aria-label="HWIING 홈"
+        ><span class="brand-en">HWIING</span></RouterLink
       >
       <form class="search-form" role="search" @submit.prevent="submitSearch">
         <label class="sr-only" for="project-search">프로젝트 검색</label>
@@ -99,22 +97,13 @@ function focusMain() {
   <main id="main-content" tabindex="-1"><RouterView /></main>
   <footer class="site-footer page-width">
     <div class="footer-top">
-      <RouterLink to="/" class="footer-brand"
-        >HWIING <span>포트폴리오</span></RouterLink
+      <RouterLink to="/" class="footer-brand">HWIING</RouterLink
       ><a
         href="https://github.com/Hwiing/naverwebtoon"
         target="_blank"
         rel="noopener noreferrer"
         >GitHub 저장소</a
       ><button type="button" @click="scrollToTop">맨 위로 ↑</button>
-    </div>
-    <div class="footer-bottom">
-      <a
-        :href="`${baseUrl}fonts/OFL.txt`"
-        target="_blank"
-        rel="noopener noreferrer"
-        >마루부리 라이선스</a
-      >
     </div>
   </footer>
 </template>
