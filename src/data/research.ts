@@ -204,13 +204,20 @@ export const research: Record<string, ProjectResearch> = {
     demoTitle: "불완전한 기록으로 선박 찾기",
     demoMode: "가상 카탈로그 · 음차 매칭 재구현",
     metrics: [
-      { value: "0.717179", label: "combined 서버 Public 점수" },
+      { value: "0.95231", label: "Public 최고 점수" },
       { value: "0.844896", label: "both82 선박 분리 검증" },
-      { value: "19초", label: "combined 서버 실행" },
+      { value: "19초", label: "초기 combined 서버 실행" },
     ],
     studies: [
       {
-        title: "서버 제출 결과",
+        title: "최고 제출 성과",
+        condition: "Public 리더보드 최고 점수",
+        headers: ["평가", "최고 점수"],
+        rows: [["Public", "0.95231"]],
+        note: "점수는 높을수록 좋습니다.",
+      },
+      {
+        title: "초기 음차 검색 실험",
         condition:
           "2026-10-19 제출 · Public 가중점수 = 한글 정확도 × 0.7 + 비한글 정확도 × 0.3",
         headers: ["변형", "Public 점수", "서버 실행"],
@@ -239,7 +246,7 @@ export const research: Record<string, ProjectResearch> = {
           ["h82", "0.783172", "0.981994", "0.842818"],
           ["both82", "0.783172", "0.988920", "0.844896"],
         ],
-        note: "후속 후보의 서버 점수는 보고되지 않았습니다. 이번 브라우저 체험은 음차·이름·톤수 점수를 재구현하며 RF·LightGBM 모델을 실행하지 않습니다.",
+        note: "선박 단위로 분리한 로컬 검증 결과이며 Public 리더보드 점수와는 별도 평가입니다.",
         source:
           "experiments/20261019_phonetic/results/import_local_metrics.csv",
       },

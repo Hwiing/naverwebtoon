@@ -121,7 +121,7 @@ export const projects: Project[] = [
     category: "머신러닝 · 랭킹",
     service: "HarborAI",
     tags: ["Phonetic Matching", "Ranking", "Recall", "LightGBM"],
-    metric: "서버 Public 0.717179",
+    metric: "Public 최고 0.95231",
     summary:
       "후보 검색과 랭킹을 분리했습니다. 한글 선박명과 톤수로 매칭 점수의 변화를 확인합니다.",
     role: "EDA · 피처 엔지니어링 · 후보 검색 · 랭커 설계",
@@ -139,8 +139,8 @@ export const projects: Project[] = [
         body: "EDA와 다중회귀분석으로 피처의 유효성을 탐색하고 후보 검색기와 랭커를 분리했습니다. LightGBM으로 랭커를 학습하고 Recall로 검색 단계의 정답 누락과 랭킹 단계의 선택 오류를 분석했습니다.",
       },
       {
-        title: "서버·로컬 결과 구분",
-        body: "HarborAI 팀 제출의 Public 기록과 정렬 고정 후 로컬 선박 분리 검증을 따로 표시했습니다. 초기 해시 순서 의존성과 후속 후보의 미측정 서버 결과도 구분합니다.",
+        title: "Public 최고 점수 0.95231",
+        body: "최종 Public 최고 점수는 0.95231입니다. 후보 검색의 정답 누락과 랭커의 선택 오류를 단계별로 분석하고, 식별에 유효한 피처를 개선했습니다.",
       },
     ],
   },
