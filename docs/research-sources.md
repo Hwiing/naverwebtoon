@@ -2,6 +2,15 @@
 
 현재 상세페이지는 문제 정의·구현 과정·실험 결과와 화면 캡처로 구성하며 기능 체험은 제거했다. 동네클라우드 1장과 논희 2장은 사용자가 제공한 실제 서비스 캡처를 사용한다. 아래 체험 설명은 보관된 이전 구현을 기록한다.
 
+실험 선택 탭과 비교표는 화면에서 제거하고 핵심 지표 및 모델 구조도를 표시한다. 과거 실험 원본은 아래 기록과 데이터 파일에 보존한다. 서비스 인프라·사용자 흐름도는 추가하지 않았다.
+
+모델 구조도 확인 파일:
+
+- 동네클라우드: `docs/experience-assistant.md`, `docker/model/serve_97m.py`, `reports/pretraining-20261127/sft/training-summary.json`. Decoder-only 파서의 토큰 임베딩·인과적 디코더·다음 토큰 출력 구조를 요약하며, 확인하지 않은 블록 수나 attention head 수는 표시하지 않는다.
+- 논희: `src/nonhee/paddle_vl_mlx.py`, `src/nonhee/paddle_vl_adapter.py`, `configs/paddle-mac-main-lora.json`. 비전 인코더·projector·언어 디코더를 연결하고, 잔차 어댑터의 선형층 범위인 비전 162·projector 2·언어 126개를 표시한다. 이 수는 Transformer 블록 수가 아니다.
+- 애드체키: `README.md`, `ai_review/adchecky_agents/graph.py`, `ai_review/adchecky_agents/agents/precedent_research/retrieval.py`. 주장 추출·BM25/벡터 병렬 검색·RRF·LLM 근거 검토를 요약한다. 채택하지 않은 학습형 랭커를 현재 구조에 포함하지 않는다.
+- 선박: `TEAM_CONTEXT.md`, `experiments/20261019_phonetic/src/candidate_engine.py`, `experiments/20261020/EXPERIMENT_NOTES.md`의 후보 검색·이름/톤수/국적/선종 피처와 제공된 프로젝트 설명의 LightGBM 랭커 설계를 반영한다. 초기 RF 진단 모델을 LightGBM으로 바꾸어 기록하거나 최고점 제출의 미확인 hyperparameter를 추가하지 않는다.
+
 체험은 사용자가 승인한 목업 데이터를 브라우저에서 처리한다. 학습 모델 API, 비공개 가중치, 학생 원문, 대회 원본 데이터, 실제 기사·심결례 DB를 배포하지 않는다. 체험 수치와 저장소의 연구 실측을 별도 섹션으로 구분한다.
 
 ## 자연어 검색

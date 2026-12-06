@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { projects } from "../data/projects";
 import { research } from "../data/research";
+import { modelStructures } from "../data/modelStructures";
 import ResearchResults from "../components/ResearchResults.vue";
 
 const props = defineProps<{ id: string }>();
@@ -107,7 +108,11 @@ function scrollToSection(id: string) {
         </a>
       </figure>
     </section>
-    <ResearchResults :research="record" :key="id" />
+    <ResearchResults
+      :research="record"
+      :model="modelStructures[id]!"
+      :key="id"
+    />
     <RouterLink :to="`/projects/${nextProject.id}`" class="next-case"
       ><span>다음 프로젝트</span
       ><strong>{{ nextProject.shortTitle }}</strong></RouterLink

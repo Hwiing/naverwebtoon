@@ -28,16 +28,20 @@ npm run preview
 
 상세페이지는 문제 정의 → 구현 과정 → 실험 결과 순서입니다. 동네클라우드와 논희는 사용자가 제공한 실제 서비스 캡처를 사용하며, 이미지를 누르면 원본을 볼 수 있습니다. 기능 체험과 iframe은 상세페이지에서 제거했습니다. 페이지 이동은 스크롤 애니메이션 없이 즉시 전환합니다.
 
+실험 결과에는 핵심 지표와 프로젝트별 모델 구조도 하나를 표시합니다. 기존 실험 선택 탭과 비교표는 화면에서 제거했습니다. 구조도는 입력·모델 내부 단계·출력을 연결하며 모바일에서는 세로로 배치합니다.
+
 ## 수정 위치
 
 - `src/data/projects.ts`: 프로젝트 소개와 구현 과정.
 - `src/data/research.ts`: 실제 연구 지표·평가 조건·원문 링크.
+- `src/data/modelStructures.ts`: 프로젝트별 모델 구조와 학습·피처 설명.
+- `src/components/ModelStructure.vue`: 반응형 모델 구조도.
 - `src/lib/`: 브라우저에서 실행되는 검색·CER·근거 선택·선박 매칭.
 - `showcases/`: 세 서비스의 기존 프론트 컴포넌트와 브라우저 예시 데이터 연결.
 - `public/screenshots/`: 서비스 화면 및 선박 매칭 화면 캡처.
 - `src/components/ServiceExperience.vue`: 서비스 화면 iframe과 별도 화면 링크.
 - `src/components/demos/`: 검색·CER·구조화 비교와 선박 매칭 UI.
-- `src/components/ResearchResults.vue`: 공통 실험표·막대그래프.
+- `src/components/ResearchResults.vue`: 핵심 실험 지표·모델 구조도.
 - `src/style.css`: 공통 레이아웃.
 - `src/screens.css`: 화면 썸네일·상세 문단·연두색 소제목 강조와 글자 대비.
 - `src/experience.css`: 체험과 지표 화면.

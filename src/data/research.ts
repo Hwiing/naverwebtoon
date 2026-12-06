@@ -205,8 +205,8 @@ export const research: Record<string, ProjectResearch> = {
     demoMode: "가상 카탈로그 · 음차 매칭 재구현",
     metrics: [
       { value: "0.95231", label: "Public 최고 점수" },
-      { value: "0.844896", label: "both82 선박 분리 검증" },
-      { value: "19초", label: "초기 combined 서버 실행" },
+      { value: "2단계", label: "후보 검색 · 랭킹" },
+      { value: "LightGBM", label: "학습 기반 랭커" },
     ],
     studies: [
       {
