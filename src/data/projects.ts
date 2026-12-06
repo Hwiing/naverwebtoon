@@ -123,7 +123,9 @@ export const projects: Project[] = [
     title: "선박 식별 AI 모델 설계",
     coverTitle: ["단서로 찾는", "단 하나의 선박"],
     category: "머신러닝 · 랭킹",
-    service: "HARBOR",
+    service: "HarborAI",
+    thumbnail: "screenshots/harbor.png",
+    thumbnailAlt: "항구와 선박을 표현한 HARBOR 이미지",
     tags: ["Phonetic Matching", "Ranking", "Recall", "LightGBM"],
     metric: "Public 최고 0.95231",
     summary:
