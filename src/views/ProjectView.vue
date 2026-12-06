@@ -89,24 +89,30 @@ function scrollToSection(id: string) {
           <p>{{ step.body }}</p>
         </div>
       </div>
-      <figure
-        v-for="shot in screenshots"
-        :key="shot.file"
-        class="service-snapshot"
+      <div
+        v-if="screenshots.length"
+        class="service-gallery"
+        :class="{ 'gallery-pair': screenshots.length === 2 }"
       >
-        <a
-          :href="`${baseUrl}screenshots/${shot.file}`"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`${shot.alt} 원본 보기`"
+        <figure
+          v-for="shot in screenshots"
+          :key="shot.file"
+          class="service-snapshot"
         >
-          <img
-            :src="`${baseUrl}screenshots/${shot.file}`"
-            :alt="shot.alt"
-            loading="lazy"
-          />
-        </a>
-      </figure>
+          <a
+            :href="`${baseUrl}screenshots/${shot.file}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="`${shot.alt} 원본 보기`"
+          >
+            <img
+              :src="`${baseUrl}screenshots/${shot.file}`"
+              :alt="shot.alt"
+              loading="lazy"
+            />
+          </a>
+        </figure>
+      </div>
     </section>
     <ResearchResults
       :research="record"

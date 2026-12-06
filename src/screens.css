@@ -103,8 +103,21 @@
   margin-top: 15px;
   line-height: 1.8;
 }
-.service-snapshot {
+.service-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   margin: 28px 0 0;
+}
+.service-gallery.gallery-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.service-gallery .service-snapshot {
+  min-width: 0;
+  margin: 0;
+  align-self: start;
+}
+.service-snapshot {
   border: 1px solid #e2e8dc;
   border-radius: 5px;
   overflow: hidden;
@@ -331,8 +344,9 @@
   .detail-nav button {
     font-size: 12px;
   }
-  .service-snapshot {
+  .service-gallery {
     margin-top: 24px;
+    gap: 10px;
   }
   .service-snapshot img {
     height: auto;

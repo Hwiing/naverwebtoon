@@ -25,15 +25,19 @@ defineProps<{ model: ModelStructure }>();
             v-for="stage in model.stages"
             :key="stage.title"
             class="model-stage"
+            :class="{ 'model-stage-key': stage.emphasis }"
           >
             <h5>{{ stage.title }}</h5>
             <p>{{ stage.description }}</p>
             <div v-if="stage.parts" class="model-parts">
               <span v-for="part in stage.parts" :key="part">{{ part }}</span>
             </div>
-            <span v-if="stage.badge" class="model-stage-badge">{{
-              stage.badge
-            }}</span>
+            <span
+              v-if="stage.badge"
+              class="model-stage-badge"
+              :class="{ 'lora-emphasis': stage.badge.startsWith('LoRA') }"
+              >{{ stage.badge }}</span
+            >
           </li>
         </ol>
       </div>
@@ -62,7 +66,7 @@ defineProps<{ model: ModelStructure }>();
 .model-figure {
   margin: 32px 0 0;
   padding: 28px;
-  border: 1px solid #bdcdbf;
+  border: 1px solid #d9d9d9;
   border-radius: 8px;
   background: #fff;
 }
@@ -71,32 +75,31 @@ defineProps<{ model: ModelStructure }>();
 }
 .model-caption h3 {
   font-size: 19px;
-  color: #006c33;
+  color: #202020;
   line-height: 1.5;
 }
 .model-pipeline {
   display: grid;
-  grid-template-columns: minmax(135px, 0.85fr) 24px minmax(
-      0,
-      3.5fr
-    ) 24px minmax(135px, 0.85fr);
+  grid-template-columns:
+    minmax(135px, 0.85fr) 24px minmax(0, 3.5fr)
+    24px minmax(135px, 0.85fr);
   gap: 10px;
   align-items: center;
 }
 .model-boundary {
   min-width: 0;
   padding: 18px 15px;
-  border: 1px solid #c3cec1;
+  border: 1px solid #d7d7d7;
   border-radius: 6px;
   background: #fff;
 }
 .model-output {
-  border-color: #009b48;
+  border-color: #bdbdbd;
   background: #fff;
 }
 .model-port {
   display: block;
-  color: #006c33;
+  color: #555;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 13px;
@@ -105,21 +108,21 @@ defineProps<{ model: ModelStructure }>();
   margin: 0;
   font-size: 16px;
   line-height: 1.65;
-  color: #152c1c;
+  color: #202020;
   word-break: keep-all;
 }
 .model-boundary p {
   margin-top: 9px;
   font-size: 13px;
   line-height: 1.9;
-  color: #36493b;
+  color: #3d3d3d;
   word-break: keep-all;
 }
 .model-example {
   margin-top: 17px;
   padding-top: 13px;
-  border-top: 1px solid #ccd8c8;
-  color: #225330;
+  border-top: 1px solid #dedede;
+  color: #444;
   font-size: 12px;
   line-height: 1.95;
   white-space: pre-line;
@@ -129,13 +132,13 @@ defineProps<{ model: ModelStructure }>();
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: #009b48;
+  stroke: #777;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .model-core {
-  border: 1px solid #009b48;
+  border: 1px solid #bdbdbd;
   border-radius: 7px;
   background: #fff;
   padding: 0 16px 19px;
@@ -145,8 +148,8 @@ defineProps<{ model: ModelStructure }>();
   margin: 0 -16px 19px;
   border-radius: 6px 6px 0 0;
   background: #fff;
-  color: #006c33;
-  border-bottom: 2px solid #009b48;
+  color: #202020;
+  border-bottom: 1px solid #d7d7d7;
   text-align: center;
   padding: 14px 12px;
   font:
@@ -168,7 +171,7 @@ defineProps<{ model: ModelStructure }>();
   display: flex;
   flex-direction: column;
   padding: 15px 12px;
-  border: 1px solid #b6cdb5;
+  border: 1px solid #d7d7d7;
   background: #fff;
   border-radius: 5px;
   min-width: 0;
@@ -181,18 +184,18 @@ defineProps<{ model: ModelStructure }>();
   font:
     19px/22px Arial,
     sans-serif;
-  color: #009b48;
+  color: #777;
 }
 .model-stage h5 {
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
-  color: #006c33;
+  color: #202020;
   overflow-wrap: anywhere;
 }
 .model-stage p {
   margin-top: 8px;
-  color: #36493b;
+  color: #3d3d3d;
   font-size: 12px;
   line-height: 1.9;
   word-break: keep-all;
@@ -204,10 +207,10 @@ defineProps<{ model: ModelStructure }>();
 }
 .model-parts span {
   padding: 7px 6px;
-  border: 1px solid #d2dfcd;
+  border: 1px solid #e0e0e0;
   border-radius: 3px;
   background: #fff;
-  color: #2a4631;
+  color: #444;
   font-size: 11px;
   line-height: 1.65;
   text-align: center;
@@ -219,8 +222,8 @@ defineProps<{ model: ModelStructure }>();
   padding: 5px 7px;
   border-radius: 3px;
   background: #fff;
-  color: #006c33;
-  border: 1px solid #009b48;
+  color: #444;
+  border: 1px solid #dedede;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.7;
@@ -233,20 +236,24 @@ defineProps<{ model: ModelStructure }>();
   gap: 22px;
   margin: 26px 0 0;
   padding-top: 23px;
-  border-top: 1px solid #c9d8c7;
+  border-top: 1px solid #dedede;
 }
 .model-details dt {
-  color: #006c33;
+  color: #202020;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.7;
 }
 .model-details dd {
   margin: 7px 0 0;
-  color: #36493b;
+  color: #3d3d3d;
   font-size: 12px;
   line-height: 1.95;
   word-break: keep-all;
+}
+.model-stage-key h5,
+.model-stage-badge.lora-emphasis {
+  color: #087536;
 }
 @media (max-width: 1050px) {
   .model-pipeline {

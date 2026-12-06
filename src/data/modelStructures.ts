@@ -3,6 +3,7 @@ export interface ModelStage {
   description: string;
   parts?: string[];
   badge?: string;
+  emphasis?: boolean;
 }
 export interface ModelStructure {
   name: string;
@@ -23,6 +24,7 @@ export const modelStructures: Record<string, ModelStructure> = {
       { title: "Token Embedding", description: "토큰 ID → 학습된 벡터" },
       {
         title: "Decoder Blocks",
+        emphasis: true,
         description: "이전 토큰을 참조해 문맥 해석",
         parts: [
           "Causal Self-Attention",
@@ -108,6 +110,7 @@ export const modelStructures: Record<string, ModelStructure> = {
       },
       {
         title: "RRF",
+        emphasis: true,
         description: "검색 순위를 융합해 상위 후보 선별",
         parts: ["Top 3 근거 후보"],
       },
@@ -151,6 +154,7 @@ export const modelStructures: Record<string, ModelStructure> = {
       },
       {
         title: "LightGBM 랭커",
+        emphasis: true,
         description: "후보별 피처를 학습해 매칭 점수와 순위 산출",
         parts: ["후보별 점수", "최상위 후보 선택"],
       },
