@@ -8,12 +8,6 @@ import ResearchResults from "../components/ResearchResults.vue";
 const props = defineProps<{ id: string }>();
 const project = computed(() => projects.find((item) => item.id === props.id)!);
 const record = computed(() => research[props.id]!);
-const nextProject = computed(
-  () =>
-    projects[
-      (projects.findIndex((item) => item.id === props.id) + 1) % projects.length
-    ]!,
-);
 const baseUrl = import.meta.env.BASE_URL;
 const serviceName = computed(
   () =>
@@ -96,9 +90,5 @@ const screenshots = computed(() => {
       :model="modelStructures[id]!"
       :key="id"
     />
-    <RouterLink :to="`/projects/${nextProject.id}`" class="next-case"
-      ><span>다음 프로젝트</span
-      ><strong>{{ nextProject.shortTitle }}</strong></RouterLink
-    >
   </article>
 </template>

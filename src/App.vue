@@ -97,7 +97,7 @@ function focusMain() {
     </div>
   </div>
   <main id="main-content" tabindex="-1"><RouterView /></main>
-  <footer class="site-footer page-width">
+  <footer v-if="route.name === 'home'" class="site-footer page-width">
     <div class="footer-top">
       <RouterLink to="/" class="footer-brand">HWIING</RouterLink
       ><a
