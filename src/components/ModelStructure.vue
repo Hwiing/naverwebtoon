@@ -64,14 +64,14 @@ defineProps<{ model: ModelStructure }>();
   padding: 28px;
   border: 1px solid #bdcdbf;
   border-radius: 8px;
-  background: #f6f9f4;
+  background: #fff;
 }
 .model-caption {
   margin-bottom: 26px;
 }
 .model-caption h3 {
   font-size: 19px;
-  color: #173d26;
+  color: #006c33;
   line-height: 1.5;
 }
 .model-pipeline {
@@ -91,12 +91,12 @@ defineProps<{ model: ModelStructure }>();
   background: #fff;
 }
 .model-output {
-  border-color: #789d83;
-  background: #edf7e9;
+  border-color: #009b48;
+  background: #fff;
 }
 .model-port {
   display: block;
-  color: #43634a;
+  color: #006c33;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 13px;
@@ -129,13 +129,13 @@ defineProps<{ model: ModelStructure }>();
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: #396849;
+  stroke: #009b48;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .model-core {
-  border: 1px solid #789d83;
+  border: 1px solid #009b48;
   border-radius: 7px;
   background: #fff;
   padding: 0 16px 19px;
@@ -144,8 +144,9 @@ defineProps<{ model: ModelStructure }>();
 .model-name {
   margin: 0 -16px 19px;
   border-radius: 6px 6px 0 0;
-  background: #173e2a;
-  color: #fff;
+  background: #fff;
+  color: #006c33;
+  border-bottom: 2px solid #009b48;
   text-align: center;
   padding: 14px 12px;
   font:
@@ -168,7 +169,7 @@ defineProps<{ model: ModelStructure }>();
   flex-direction: column;
   padding: 15px 12px;
   border: 1px solid #b6cdb5;
-  background: #f6faf2;
+  background: #fff;
   border-radius: 5px;
   min-width: 0;
 }
@@ -180,13 +181,13 @@ defineProps<{ model: ModelStructure }>();
   font:
     19px/22px Arial,
     sans-serif;
-  color: #396849;
+  color: #009b48;
 }
 .model-stage h5 {
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
-  color: #173d26;
+  color: #006c33;
   overflow-wrap: anywhere;
 }
 .model-stage p {
@@ -217,8 +218,9 @@ defineProps<{ model: ModelStructure }>();
   margin-top: 14px;
   padding: 5px 7px;
   border-radius: 3px;
-  background: #daf3c6;
-  color: #204c2b;
+  background: #fff;
+  color: #006c33;
+  border: 1px solid #009b48;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.7;
@@ -234,7 +236,7 @@ defineProps<{ model: ModelStructure }>();
   border-top: 1px solid #c9d8c7;
 }
 .model-details dt {
-  color: #173d26;
+  color: #006c33;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.7;
