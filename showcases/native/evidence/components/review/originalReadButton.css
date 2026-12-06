@@ -1,0 +1,5 @@
+.ad-original-read-button.ad-original-read-button{display:inline-flex;align-items:center;justify-content:space-between;width:max-content;max-width:100%;min-height:31px;padding:6px 11px;gap:12px;border:1px solid #99aabd;border-radius:99px;background:transparent;color:#3b5679;box-shadow:none;margin:0;text-decoration:none;font-family:inherit;font-size:11px;line-height:1.5;cursor:pointer;white-space:nowrap}
+.ad-original-read-button.ad-original-read-button:hover{border-color:#4e719f;background:#eaf0f7;text-decoration:none}
+.ad-original-read-button .rd-original-read-label{display:inline-flex;align-items:center;gap:7px;color:inherit;font-size:11px;font-weight:500}
+.ad-original-read-button .rd-original-read-count{flex:none;font-size:9px;font-weight:400;color:#7a8da8;font-variant-numeric:tabular-nums}
+.ad-original-read-button.ad-original-read-button:focus-visible{outline:2px solid #7ea5db;outline-offset:3px}

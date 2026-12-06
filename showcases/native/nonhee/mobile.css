@@ -1,0 +1,185 @@
+/* Give small screens more breathing room without shrinking touch targets or form text. */
+@media (max-width: 760px) {
+  body {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .button {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .site-header {
+    padding-inline: clamp(22px, 6.15vw, 28px);
+  }
+  .site-header .main-navigation {
+    padding-inline: 0;
+  }
+  .main-navigation:has(.student-chip) {
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .header-actions .button {
+    font-size: 13px;
+  }
+  .student-picker .student-chip {
+    min-height: 44px;
+  }
+  .workspace-container {
+    padding: 36px clamp(22px, 6.15vw, 28px) 64px;
+  }
+  .workspace-container:has(.review-content) {
+    padding-top: 28px;
+  }
+  .workspace-container h1,
+  .workspace-heading h1,
+  .review-intro h2 {
+    font-size: 26px;
+    line-height: 1.45;
+  }
+  .workspace-container .panel-title h2,
+  .review-page .panel-title h2 {
+    font-size: 20px;
+  }
+  .workspace-container h3,
+  .review-page h3 {
+    font-size: 18px;
+  }
+  .workspace-content,
+  .workspace-content--cards,
+  .workspace-library-grid {
+    gap: 40px;
+  }
+  .workspace-content--cards .upload-panel > .panel-title {
+    margin-bottom: 22px;
+  }
+  .workspace-content--cards .photo-form {
+    gap: 24px;
+  }
+  .workspace-content--cards .photo-upload {
+    padding: 26px 24px;
+    gap: 22px 18px;
+  }
+  .workspace-content--cards .photo-upload-copy strong {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .workspace-content--cards .photo-upload > .photo-upload-actions {
+    margin-top: 8px;
+  }
+  .workspace-content--cards .grading-panel--compact .grading-panel-title h2 {
+    font-size: 13px;
+  }
+  .selected-photos {
+    gap: 12px;
+  }
+  .selected-photo {
+    padding: 10px;
+  }
+  .writing-library .library-cards {
+    gap: 32px;
+  }
+  .writing-library .manuscript-card-description {
+    padding: 24px 24px 20px;
+    gap: 12px;
+  }
+  .writing-library .manuscript-card-description strong {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .writing-library .manuscript-card-description p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .writing-library .manuscript-card > .library-actions {
+    gap: 10px;
+    padding: 8px 20px 24px;
+  }
+  .writing-library .library-actions .button {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .review-intro {
+    gap: 8px;
+    padding-bottom: 20px;
+  }
+  .review-content .task-tabs {
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .review-content .task-tabs button {
+    font-size: 14px;
+  }
+  .review-content .review-layout > .panel {
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .review-content .feedback-fields blockquote,
+  .review-content .feedback-fields dd,
+  .review-content .parent-message,
+  .letter-paragraph p,
+  .portfolio-example-feedback p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .review-content .feedback-fields > div {
+    padding-block: 22px;
+  }
+  .letter-paragraph {
+    margin-bottom: 32px;
+  }
+  .student-dialog {
+    padding: 28px 24px;
+  }
+  .student-dialog h2 {
+    font-size: 22px;
+  }
+  .profile-grid {
+    gap: 24px;
+  }
+  .landing .hero-copy > p,
+  .landing .service-feature-copy p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .landing .hero h1 {
+    font-size: clamp(34px, 9.5vw, 42px);
+  }
+  .landing .service-feature-copy h3 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  .workspace-content--cards .photo-upload {
+    padding-inline: 20px;
+  }
+  .workspace-content--cards .photo-upload-actions {
+    gap: 8px;
+  }
+  .workspace-content--cards .grading-panel--compact .grading-panel-title {
+    gap: 4px;
+  }
+  .workspace-content--cards .grading-panel--compact .grading-panel-title h2 {
+    font-size: 12px;
+  }
+  .workspace-content--cards .grading-panel-title > svg {
+    width: 14px;
+  }
+  .workspace-content--cards .photo-upload-actions > .button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .writing-library .manuscript-card > .library-actions {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+}

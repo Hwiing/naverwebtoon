@@ -1,0 +1,55 @@
+@font-face {
+  font-family: MaruBuri;
+  src: url("/fonts/MaruBuri-Regular.woff2");
+}
+@font-face {
+  font-family: MaruBuri;
+  src: url("/fonts/MaruBuri-Bold.woff2");
+  font-weight: 700;
+}
+:root {
+  --font-sans: MaruBuri, serif;
+  --font-ad: MaruBuri, serif;
+}
+body {
+  margin: 0;
+}
+.shell {
+  min-height: 100dvh;
+}
+.shell .side-support,
+.shell .side-user,
+.shell .side-group-label {
+  display: none;
+}
+.rw-page {
+  padding-bottom: 35px !important;
+}
+.shell-main {
+  min-width: 0;
+}
+.rw-workspace {
+  min-width: 0;
+}
+button,
+input,
+textarea {
+  font-family: MaruBuri, serif;
+}
+.side-logo img {
+  max-width: 145px;
+}
+@media (max-width: 700px) {
+  .shell .side {
+    display: none;
+  }
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .shell-main {
+    margin-left: 0 !important;
+  }
+  .rw-page {
+    padding: 18px 12px !important;
+  }
+}

@@ -1,0 +1,151 @@
+/* Image-led promotion and a compact, readable detail rail. */
+.experience-page .recommendation-banner { position: relative; height: 126px; border-radius: 20px; background: var(--ui-banner); }
+.experience-page .recommendation-viewport,
+.experience-page .recommendation-track { height: 100%; }
+.experience-page .recommendation-slide { position: relative; isolation: isolate; height: 126px; padding: 20px 112px 20px 20px; gap: 0; }
+.experience-page .recommendation-slide > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.experience-page .recommendation-slide.has-image::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(23,29,42,.92), rgba(23,29,42,.7) 60%, rgba(23,29,42,.32)); }
+.experience-page .recommendation-slide.has-image { color: white; }
+.experience-page .recommendation-symbol { position: absolute; right: 112px; width: 80px; height: 80px; border-radius: 24px; background: rgba(255,255,255,.45); color: var(--ui-brand); font-size: 42px; transform: rotate(-12deg); opacity: .4; z-index: -1; }
+.experience-page .recommendation-copy { gap: 7px; }
+.experience-page .recommendation-copy strong { font-size: var(--text-subheading); line-height: 1.4; }
+.experience-page .recommendation-label { width: fit-content; padding: 3px 8px; border-radius: 999px; background: var(--ui-surface); color: var(--ui-primary); font-size: var(--text-caption); }
+.experience-page .recommendation-label[data-promotion=recommended] { background: var(--ui-yellow); color: var(--ui-ink); }
+.experience-page .recommendation-description { font-size: var(--text-caption); }
+.experience-page .has-image .recommendation-description { color: rgba(255,255,255,.85); }
+.experience-page .recommendation-cta { position: absolute; right: 16px; top: 20px; padding: 6px 10px; border-radius: 999px; background: var(--ui-surface); color: var(--ui-primary); font-size: var(--text-caption); font-weight: var(--weight-bold); }
+
+.experience-page .left-rail > .experience-detail { padding: 20px; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.experience-page .experience-detail .detail-gallery { margin-bottom: 20px; }
+.experience-page .experience-detail .detail-cover { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; border-radius: 14px; }
+.experience-page .experience-detail .detail-cover-empty { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px; background: var(--ui-banner); color: var(--ui-primary); text-align: center; }
+.experience-page .detail-cover-empty span { font-size: var(--text-caption); }
+.experience-page .detail-cover-empty strong { font-size: var(--text-subheading); }
+.experience-page .detail-thumbnails { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 2px; }
+.experience-page .experience-detail .detail-thumbnails button { flex: 0 0 48px; min-height: 48px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: var(--ui-canvas); overflow: hidden; }
+.experience-page .detail-thumbnails button[aria-pressed=true] { border-color: var(--ui-primary); }
+.experience-page .experience-detail .detail-thumbnails img { display: block; width: 44px; height: 44px; border-radius: 4px; object-fit: cover; }
+.experience-page .detail-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.experience-page .experience-detail h1 { margin: 12px 0 8px; font-size: var(--text-heading); line-height: 1.5; letter-spacing: -.25px; color: var(--ui-ink); overflow-wrap: anywhere; text-align: left; }
+.experience-page .experience-detail p { margin: 12px 0; font-size: var(--text-body); line-height: 1.8; overflow-wrap: anywhere; word-break: keep-all; }
+.experience-page .experience-detail .detail-highlights { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 20px 0; }
+.experience-page .detail-highlights > div { padding: 12px 10px; border-radius: 10px; background: var(--ui-canvas); min-width: 0; }
+.experience-page .detail-highlights dt { font-size: var(--text-caption); font-weight: var(--weight-medium); color: var(--ui-muted); }
+.experience-page .detail-highlights dd { margin: 6px 0 0; font-size: var(--text-body); font-weight: var(--weight-medium); line-height: 1.65; overflow-wrap: anywhere; }
+.experience-page .experience-detail .detail-application .primary-modal-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 12px; border-radius: 10px; font-size: var(--text-body); text-decoration: none; }
+.experience-page .experience-detail .detail-application > p { font-size: var(--text-caption); color: var(--ui-muted); margin: 8px 0; }
+.experience-page .experience-detail h2 { margin: 32px 0 16px; padding-top: 24px; border-top: 1px solid var(--ui-line); color: var(--ui-ink); font-size: var(--text-subheading); line-height: 1.5; }
+.experience-page .detail-introduction p { white-space: pre-line; color: var(--ui-ink); }
+.experience-page .detail-introduction .detail-summary { font-weight: var(--weight-medium); }
+.experience-page .experience-detail > dl:not(.detail-highlights) { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px 12px; margin: 0; padding: 14px; border-radius: 10px; background: var(--ui-canvas); font-size: var(--text-small); line-height: 1.75; }
+.experience-page .experience-detail > dl:not(.detail-highlights) > div { display: contents; }
+.experience-page .experience-detail > dl:not(.detail-highlights) dt { font-weight: var(--weight-medium); color: var(--ui-muted); }
+.experience-page .experience-detail > dl:not(.detail-highlights) dd { margin: 0; color: var(--ui-ink); overflow-wrap: anywhere; }
+@media (max-width: 1120px) {
+  .experience-page .mobile-selected-stack > .experience-detail { padding: 20px; }
+  .experience-page .experience-detail .detail-cover { max-height: 360px; aspect-ratio: 1.5; }
+}
+@media (max-width: 640px) {
+  .experience-page .recommendation-banner, .experience-page .recommendation-slide { height: 118px; }
+  .experience-page .recommendation-slide { padding: 16px 104px 16px 16px; }
+  .experience-page .recommendation-copy strong { font-size: var(--text-body); }
+  .experience-page .recommendation-description { font-size: var(--text-caption); }
+  .experience-page .recommendation-cta { right: 10px; top: 16px; }
+  .experience-page .experience-detail .detail-highlights dd { font-size: var(--text-body); }
+}
+
+.experience-page .experience-detail .detail-application a.primary-modal-button { color: white; }
+
+.experience-result-row[aria-current=true] {
+  border-color: var(--ui-primary);
+  background: var(--ui-primary-soft);
+}
+
+.experience-page .experience-detail > dl:not(.detail-highlights) { grid-template-columns: minmax(0, 1fr) minmax(64px, .7fr); }
+.experience-page .experience-detail .detail-introduction { margin-top: 24px; }
+.experience-page .detail-highlights > div:nth-child(1) { order: 1; }
+.experience-page .detail-highlights > div:nth-child(3) { order: 2; }
+.experience-page .detail-highlights > div:nth-child(2) { order: 3; grid-column: 1 / -1; }
+.experience-page .detail-highlights > div:nth-child(n+4) { order: 4; }
+.experience-page .detail-highlights > div:last-child { grid-column: 1 / -1; }
+
+.experience-page .detail-top-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.experience-page .detail-back-link { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--text-small); text-decoration: none; }
+.experience-page .experience-detail .detail-share-button { flex-shrink: 0; min-height: 36px; margin-left: auto; padding: 8px 10px; border-radius: 8px; font-size: var(--text-caption); }
+
+/* Detail copy uses a larger reading scale than navigation and compact cards. */
+.experience-page .experience-detail { --text-body: 1rem; --text-small: .875rem; --text-caption: .8125rem; color: var(--ui-ink); word-break: keep-all; }
+.experience-page .experience-detail > dl:not(.detail-highlights) :is(dt, dd) { padding-block: 4px; }
+.experience-page .detail-highlights > div:first-child dd { font-weight: var(--weight-bold); }
+
+.experience-page .detail-facts-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: var(--text-small); line-height: 1.7; table-layout: fixed; }
+.detail-facts-table :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--ui-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; white-space: pre-line; }
+.detail-facts-table th { width: 34%; background: var(--ui-canvas); color: var(--ui-muted); font-weight: var(--weight-medium); }
+.detail-facts-table td { color: var(--ui-ink); }
+.detail-period { display: grid; gap: 8px; }
+.experience-page .detail-item-list { margin: 0; padding-left: 16px; }
+.experience-page .detail-item-list li { margin: 0 0 6px; line-height: 1.7; }
+.experience-page .detail-condition-list { list-style: none; padding: 0; margin: 16px 0; }
+.experience-page .detail-condition-list li { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; gap: 8px; align-items: start; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--ui-line); font-size: var(--text-small); line-height: 1.7; }
+.condition-icon { color: var(--ui-primary-dark); text-align: center; font-weight: var(--weight-bold); }
+.detail-condition-list strong { font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.experience-page .experience-detail :is(.detail-schedule, .detail-location) { margin: 20px 0; padding: 0; border: 0; }
+.experience-page .experience-detail :is(.detail-schedule, .detail-location) h3 { font-size: var(--text-body); margin: 0 0 10px; }
+.experience-page .experience-detail .detail-notes { padding: 12px; background: var(--ui-canvas); border-radius: 10px; white-space: pre-line; font-size: var(--text-small); }
+
+/* Reference layout: image first, then title, summary and primary action. */
+.experience-page .left-rail > .experience-detail { padding: 20px 22px 28px; }
+.experience-page .experience-detail .detail-gallery { margin: 0 0 22px; }
+.experience-page .experience-detail .detail-cover { aspect-ratio: 1.15; border-radius: 18px; }
+.experience-page .experience-detail h1 { margin: 14px 0 10px; line-height: 1.4; }
+.experience-page .experience-detail .detail-highlights { gap: 8px; margin: 22px 0; }
+.experience-page .detail-highlights > div { padding: 12px; border-radius: 14px; }
+.experience-page .detail-highlights > div:nth-child(n+5) { grid-column: 1 / -1; }
+.experience-page .detail-highlights > div:first-child dd { font-size: var(--text-lead); }
+.experience-page .experience-detail .detail-application .primary-modal-button { min-height: 48px; border-radius: 14px; }
+.experience-page .recommendation-banner, .experience-page .recommendation-slide { height: 144px; }
+.experience-page .recommendation-slide { padding: 24px 128px 24px 24px; }
+.experience-page .recommendation-copy { gap: 8px; }
+.experience-page .recommendation-copy strong { font-size: var(--text-heading); line-height: 1.35; }
+.experience-page .recommendation-label[data-promotion=recommended] { background: rgba(255,255,255,.18); color: inherit; border: 1px solid currentColor; }
+.experience-page .recommendation-cta { top: 22px; right: 20px; }
+.recommendation-pagination { position: absolute; right: 22px; bottom: 16px; padding: 3px 7px; border-radius: 8px; background: rgba(23,29,42,.7); color: white; font-size: var(--text-caption); pointer-events: none; }
+@media(max-width:640px) {
+  .experience-page .recommendation-banner, .experience-page .recommendation-slide { height: 140px; }
+  .experience-page .recommendation-slide { padding: 16px 96px 20px 16px; }
+  .experience-page .recommendation-copy strong { font-size: var(--text-lead); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .experience-page .recommendation-cta { top: 16px; right: 12px; padding: 6px 8px; }
+}
+.experience-page .experience-detail .detail-primary-facts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.experience-page .experience-detail .detail-primary-facts > div { order: initial; grid-column: auto; padding: 12px 8px; }
+.experience-page .experience-detail .detail-primary-facts dd { font-size: var(--text-small); font-weight: var(--weight-bold); line-height: 1.5; }
+.experience-page .experience-detail .detail-secondary-facts { display: block; margin: 20px 0; }
+.experience-page .experience-detail .detail-secondary-facts > div { display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 10px; padding: 12px 0; background: transparent; border-radius: 0; border-bottom: 1px solid var(--ui-line); }
+.experience-page .experience-detail .detail-secondary-facts dd { margin: 0; font-size: var(--text-small); font-weight: var(--weight-regular); }
+
+.experience-page .experience-detail .experience-application-guide + .primary-modal-button { margin-top: 12px; }
+
+.experience-page .experience-detail .detail-application-row { display: grid; grid-template-columns: minmax(0,1fr) 48px 48px; align-items: stretch; gap: 8px; width: 100%; }
+.experience-page .experience-detail .detail-application .experience-user-actions { width: 100%; margin: 0; }
+.experience-page .experience-detail .detail-icon-action { display: inline-flex; justify-content: center; align-items: center; width: 48px; min-width: 48px; height: 48px; padding: 0; margin: 0; border: 1px solid var(--ui-line); border-radius: 14px; background: white; color: var(--ui-muted); box-shadow: none; }
+.experience-page .experience-detail .detail-save-action[aria-pressed=true] { color: #d34768; background: #fff5f7; border-color: #edbfcb; }
+.experience-page .experience-detail .detail-report-action[aria-expanded=true] { color: #b43c3c; border-color: #dfafaf; }
+.experience-page .experience-detail .detail-icon-action:disabled { opacity: .45; cursor: not-allowed; }
+.experience-page .experience-detail .experience-application-guide + :is(.detail-application-row,.experience-user-actions) { margin-top: 12px; }
+.experience-page .experience-detail .detail-introduction p { text-align: justify; text-align-last: start; text-justify: inter-character; word-break: normal; overflow-wrap: anywhere; line-break: strict; line-height: 1.9; white-space: pre-line; margin: 0 0 16px; }
+
+.experience-page .experience-detail .detail-application-row:not(:has(.detail-icon-action)) { grid-template-columns: minmax(0,1fr); }
+
+.experience-page .experience-detail .detail-source-info { margin-top: 32px; border-top: 1px solid var(--ui-line); }
+.experience-page .experience-detail .detail-source-info > summary { min-height: 44px; padding: 16px 0; cursor: pointer; font-size: var(--text-small); font-weight: var(--weight-medium); }
+.experience-page .experience-detail .detail-source-info h2 { display: inline; margin: 0; padding: 0; border: 0; font-size: inherit; }
+.experience-page .experience-detail .detail-source-info :is(p, a) { font-size: calc(var(--text-body) * .5); }
+
+.detail-condition-list .detail-condition-evidence { grid-column: 2 / -1; color: var(--ui-muted); font-size: var(--text-caption); line-height: 1.6; overflow-wrap: anywhere; }
+
+.experience-page .detail-schedule-picker { display: grid; gap: 8px; margin-top: 16px; font-size: var(--text-small); font-weight: var(--weight-medium); }
+.experience-page .detail-schedule-picker select { width: 100%; min-width: 0; min-height: 44px; padding: 10px; border: 1px solid var(--ui-line); border-radius: 10px; background: white; color: var(--ui-ink); font: inherit; font-size: 16px; }
+.experience-page .experience-detail .detail-primary-facts :is(dt, dd) { overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .experience-page .experience-detail .detail-primary-facts :is(dt, dd) { font-size: 12px; }
+}

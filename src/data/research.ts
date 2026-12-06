@@ -4,7 +4,7 @@ export interface ResearchStudy {
   headers: string[];
   rows: string[][];
   note: string;
-  source: string;
+  source?: string;
   bars?: { label: string; value: number; display: string }[];
 }
 export interface ProjectResearch {
@@ -12,6 +12,7 @@ export interface ProjectResearch {
   revision: string;
   demoTitle: string;
   demoMode: string;
+  outcome?: string;
   metrics: { value: string; label: string }[];
   studies: ResearchStudy[];
 }
@@ -22,7 +23,7 @@ export const research: Record<string, ProjectResearch> = {
     demoTitle: "자연어로 체험 찾기",
     demoMode: "목업 데이터 · 규칙 기반 검색",
     metrics: [
-      { value: "97.0M", label: "사전학습 파라미터" },
+      { value: "60M · 100M", label: "직접 사전학습한 모델" },
       { value: "2.187B", label: "학습한 타깃 토큰" },
       { value: "27.98% ↓", label: "도메인 검증 NLL" },
     ],
@@ -63,14 +64,41 @@ export const research: Record<string, ProjectResearch> = {
   nonhee: {
     repository: "https://github.com/Hwiing/nonhee",
     revision: "69ba7ff9a37a06319c603b1d26c8185a3c8fd8b8",
-    demoTitle: "전사문을 고치며 CER 비교하기",
-    demoMode: "목업 전사 · 브라우저 CER 계산",
+    demoTitle: "논희 원고 전사·맞춤법 교정",
+    demoMode: "서비스 화면 · 예시 원고",
+    outcome:
+      "사전에 분리한 테스트셋에서 CER 약 7%를 얻었습니다. 목표한 5% 미만과 종합 첨삭 서비스 완성에는 이르지 못했지만, 전사와 맞춤법 교정 기능은 논술 강사의 실제 업무에 제공했습니다.",
     metrics: [
-      { value: "8.679 → 7.466%", label: "입력 확대 전후 개발 CER" },
-      { value: "17건 · 2,143자", label: "같은 평가 참조" },
-      { value: "1.87배", label: "인식 시간 증가" },
+      { value: "43% → 7%", label: "문자 오류율 CER" },
+      { value: "약 17만 개", label: "단어·행·문단 학습 데이터" },
+      { value: "290개", label: "LoRA 적용 선형층" },
     ],
     studies: [
+      {
+        title: "모델 개선과 서비스 적용",
+        condition: "PaddleOCR-VL-1.6 · B300 1 Epoch · Apple MLX 후속 실험",
+        headers: ["단계", "내용", "결과"],
+        rows: [
+          ["개선 전", "범용 손글씨 전사", "CER 약 43%"],
+          [
+            "학습 데이터",
+            "AI Hub 원본 약 3.7만 건을 단어·행·문단으로 구성",
+            "약 17만 개",
+          ],
+          [
+            "LoRA 학습",
+            "290개 선형층 · 해상도·증강·레이어·배합 비교",
+            "1 Epoch + 후속 실험",
+          ],
+          ["최종 평가", "사전에 분리한 테스트셋", "CER 약 7%"],
+          ["서비스 제공", "전사·맞춤법 교정", "논술 강사 실무 활용"],
+        ],
+        note: "CER은 낮을수록 좋습니다. 개선 목표는 5% 미만으로 설정했습니다.",
+        bars: [
+          { label: "개선 전", value: 43, display: "약 43%" },
+          { label: "최종", value: 7, display: "약 7%" },
+        ],
+      },
       {
         title: "같은 가중치, 다른 이미지 입력",
         condition: "반복 노출된 개발 초안 17건 · 정답 2,143자 · 공백 포함 CER",
@@ -96,31 +124,51 @@ export const research: Record<string, ProjectResearch> = {
         ],
       },
       {
-        title: "새 작성자 120명의 별도 평가",
-        condition:
-          "PP-OCRv5 계열 · 같은 120장·120명 · 정답 10,310자 · 2026-11-13",
-        headers: ["모델", "페이지 CER", "기반 대비"],
+        title: "도입 시 전사 모델 비교",
+        condition: "Mac 로컬 서버 · OCR 모델 선택을 위한 초기 비교",
+        headers: ["모델", "CER"],
         rows: [
-          ["학습 전 PP-OCRv5", "45.63%", "기준"],
-          ["LoRA · step 64", "45.40%", "−0.22%p · 원시 집계 기준"],
-          ["추가 학습 선택본 · step 300", "47.91%", "+2.29%p"],
+          ["Qwen", "약 13%"],
+          ["PaddleOCR", "약 45%"],
+          ["Apple Vision", "약 30%"],
         ],
-        note: "위 VLM 입력 실험과 다른 모델·평가셋입니다. step 64 개선 차이의 95% 구간은 −0.45~+0.01%p로 0을 포함합니다.",
-        source: "docs/ocr-cer-20261113.md",
+        note: "비용과 모델 규모를 고려해 더 작은 PaddleOCR-VL을 초등학생 필체에 특화하는 방향을 선택했습니다.",
       },
     ],
   },
   evidence: {
     repository: "https://github.com/Hwiing/p6-4",
     revision: "28b3f19d82623154533e15b91a91170b6d8fdcf5",
-    demoTitle: "주장에 맞는 근거 선택하기",
-    demoMode: "합성 사건 · 브라우저 구조화 검색",
+    demoTitle: "애드체키 광고 검토",
+    demoMode: "서비스 화면 · 예시 광고",
+    outcome:
+      "학습 기반 랭커를 추가하는 방식을 비교했지만 큰 차이가 확인되지 않아 BM25·벡터 검색·RRF 구조를 유지했습니다. 이후 사회문화적 위험까지 다루는 검토 Agent로 확장했습니다.",
     metrics: [
       { value: "2,945건", label: "심결례 사건" },
       { value: "13,540개", label: "구조화한 주장" },
       { value: "69,776개", label: "근거 단위" },
     ],
     studies: [
+      {
+        title: "검색 구조와 개선 실험",
+        condition: "표현·법적 쟁점·위반 판단 근거가 유사한 사례 검색",
+        headers: ["단계", "구현", "의사결정"],
+        rows: [
+          ["후보 검색", "BM25 키워드 + 임베딩 벡터", "병행 검색"],
+          ["순위 통합", "RRF", "기존 구조 유지"],
+          [
+            "후보 재검토",
+            "상위 3개를 Agent가 검토",
+            "광고 문제점·수정 방향에 활용",
+          ],
+          [
+            "학습형 랭커 제안",
+            "관련도 평가·피처 기반 LightGBM",
+            "큰 차이가 없어 추가 개발 보류",
+          ],
+        ],
+        note: "서비스 규모, 실험 결과와 개발 비용을 함께 고려해 검색 구조를 선택했습니다.",
+      },
       {
         title: "심결례 구조화 규모",
         condition: "2026-12-01 자료 반영 문서에 기록된 적재 기준 건수",

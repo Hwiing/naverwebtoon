@@ -1,0 +1,26 @@
+.coming-soon {
+  position: relative;
+  min-width: 0;
+}
+.coming-soon-content {
+  pointer-events: none;
+  user-select: none;
+}
+.coming-soon-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: rgb(245 245 242 / 78%);
+  backdrop-filter: blur(2px);
+  padding: 24px;
+  text-align: center;
+}
+.coming-soon-overlay strong {
+  color: var(--color-ink);
+  font-size: 20px;
+}

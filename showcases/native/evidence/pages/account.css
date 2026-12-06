@@ -1,0 +1,54 @@
+/* 고객센터·내 계정 모달 공통 크기 (2026-12-04): 어떤 탭을 열어도 처음 크기는 같다(880×720). 오른쪽 아래 모서리로 크기 조절, 최소 640×480.
+   화면이 작으면 화면 안에 맞춘다. 내용이 길면 창 안에서 스크롤 */
+.modal.modal-wide { width: 880px; height: 720px; min-width: min(640px, calc(100vw - 32px)); min-height: min(480px, calc(100vh - 32px)); max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); resize: both; background: #f5f6f9; }
+/* 머리 제목 조금 크게, 본문 위 여백 줄임 (2026-12-04) */
+.modal.modal-wide > .card-head { padding-top: 14px; padding-bottom: 14px; }
+.modal.modal-wide > .card-head .card-title { font-size: 17px; font-weight: 700; }
+.modal.modal-wide > .card-head + div { padding-top: 12px; }
+/* 내 계정 A3 (2026-12-04) */
+.acc-layout { color: #1d2838; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: start; }
+.acc-nav { display: grid; gap: 3px; }
+.acc-nav button { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: 0; border-radius: 8px; background: none; text-align: left; color: #46536a; font-size: 13.5px; cursor: pointer; }
+.acc-nav button svg { color: #7d8898; }
+.acc-nav button:hover { background: #eef1f5; }
+.acc-nav button[aria-current=page] { background: #fff; color: #1d2838; font-weight: 700; box-shadow: inset 0 0 0 1px #e0e4ea; }
+.acc-body { display: grid; gap: 14px; max-width: 620px; }
+.acc-card { padding: 20px 22px; background: #fff; border: 1px solid #e0e4ea; border-radius: 12px; }
+.acc-h { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; font-size: 15px; font-weight: 700; }
+.acc-h small { margin-left: auto; color: #9aa4b2; font-size: 11.5px; font-weight: 500; }
+.acc-prof { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #eef1f5; }
+.acc-av { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #2b5cff, #41e3c8); color: #fff; font-size: 21px; font-weight: 800; }
+.acc-prof h2 { margin: 0; font-size: 19px; font-weight: 700; }
+.acc-role { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #eef3ff; color: #1f45e0; font-size: 12px; font-weight: 700; vertical-align: 3px; }
+.acc-prof p { margin: 4px 0 0; color: #5b6879; font-size: 13px; }
+.acc-kv { display: grid; grid-template-columns: 70px 1fr; gap: 10px 12px; margin: 0; font-size: 13.5px; }
+.acc-kv dt { color: #8a95a5; } .acc-kv dd { margin: 0; }
+.acc-muted { color: #9aa4b2; }
+.acc-form { display: grid; gap: 12px; }
+.acc-form label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: #46536a; }
+.acc-form input { height: 40px; padding: 0 12px; border: 1px solid #d9dee6; border-radius: 8px; font: inherit; font-size: 13.5px; font-weight: 400; color: #1d2838; outline: 0; }
+.acc-form input:focus { border-color: #96afd6; box-shadow: 0 0 0 3px #1d60f010; }
+.acc-form input[aria-invalid=true] { border-color: #e8590c; }
+.acc-err { color: #c2410c; font-size: 12px; font-weight: 500; }
+.acc-btn { justify-self: start; height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: #1d2838; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.acc-btn:disabled { background: #e3e7ee; color: #9aa4b2; cursor: default; }
+.acc-soon { display: flex; gap: 7px; align-items: flex-start; margin: 12px 0 0; padding: 9px 12px; border-radius: 8px; background: #f2f5fa; color: #5b6879; font-size: 12.5px; line-height: 1.55; }
+.acc-soon svg { flex: none; margin-top: 2px; color: #7d8898; }
+.acc-form .acc-soon { margin: 0; }
+.acc-today { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.acc-today div { padding: 12px 14px; border-radius: 10px; background: #f6f8fb; }
+.acc-today small { display: block; color: #6b778b; font-size: 12px; }
+.acc-today b { display: block; margin: 2px 0; font-size: 22px; color: #9aa4b2; }
+.acc-today i { font-style: normal; color: #9aa4b2; font-size: 11px; }
+.acc-month { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.acc-month button { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #d9dee6; border-radius: 7px; background: #fff; color: #46536a; cursor: pointer; }
+.acc-month button:disabled { opacity: .35; cursor: default; }
+.acc-month span { min-width: 92px; text-align: center; }
+.acc-empty { display: flex; align-items: baseline; gap: 8px; color: #9aa4b2; }
+.acc-empty b { font-size: 30px; }
+@media (max-width: 900px) { .acc-layout { grid-template-columns: 1fr; } .acc-nav { grid-auto-flow: column; overflow-x: auto; } .acc-today { grid-template-columns: 1fr; } }
+/* 비밀번호 변경: 프로필 아래 텍스트 링크 → 같은 창 안 페이지 (2026-12-04) */
+.acc-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 16px; padding: 0; border: 0; background: none; color: #1f45e0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.acc-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.acc-back { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 12px -4px; padding: 0 4px; border: 0; background: none; color: #5b6879; font-size: 13px; cursor: pointer; }
+.acc-back:hover { color: #1d2838; }

@@ -1,0 +1,3 @@
+.rd-agent-corner-control{position:absolute;z-index:42;right:4px;top:4px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:3px;background:transparent;color:#8093ae;opacity:.45;cursor:pointer}
+.rd-agent-corner-control:hover,.rd-agent-corner-control:focus-visible{opacity:1;background:transparent;color:#456a9e}
+.rd-agent-corner-control:focus-visible{outline:2px solid #a5bbda;outline-offset:0}

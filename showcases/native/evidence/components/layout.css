@@ -1,0 +1,86 @@
+/* These review screens use the sidebar as a compact mobile header. */
+@media screen and (max-width: 900px) {
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) { grid-template-columns: minmax(0, 1fr); }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) > .side { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; height: auto; padding: 12px 60px 12px 16px; gap: 8px; }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-logo { grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-logo .logo-lockup { height: 24px; max-width: 130px; }
+  /* Show every link without depending on touch scrolling or browser focus scrolling. */
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-menu { grid-column: 1/-1; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; min-width: 0; overflow: visible; padding: 0; mask-image: none; -webkit-mask-image: none; }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-group { flex-basis: 100%; margin: 4px 0 0; }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-menu em { margin-left: 8px; }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-search,
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side-dots,
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app) .side > .relative { display: none; }
+  .shell:has(.review-list, .page-paper, .image-review, .agent-preview, .rd-app)::after { left: 0; }
+}
+
+/* Desktop icon rail: hover or keyboard focus expands over the content.
+   2026-11-27: 펼칠 때 아이콘·로고·사용자 영역이 움직이지 않도록, 모든 요소를 접힌 상태와 같은 자리에 두고
+   너비와 글자 투명도만 바꾼다. (이전: 정렬·여백·display를 바꿔서 펼칠 때 흔들림) */
+.side-compact-logo{display:none}
+@media screen and (min-width:901px){
+ .shell{grid-template-columns:64px minmax(0,1fr)}
+ .shell::after{left:64px}
+ .shell>.side{--rail-ease:cubic-bezier(.22,.61,.36,1);width:64px;overflow:hidden;transition:width .24s var(--rail-ease),box-shadow .24s var(--rail-ease);box-shadow:none}
+ /* 글자: 항상 자리를 차지하고 투명도만 바뀜. 접힐 때는 바로, 펼칠 때는 너비가 조금 열린 뒤 나타남 */
+ .shell>.side :is(.side-label,.side-menu em,.side-user-info,.side-expand-only,.side-group){opacity:0;transition:opacity .12s ease;white-space:nowrap}
+ .shell>.side .side-group{visibility:hidden}
+ /* 로고: 심볼은 제자리에 두고, 가로 로고는 같은 자리에서 교차로 나타남 */
+ .shell>.side .side-logo{position:relative;display:block;height:28px;margin:4px 0 18px 6px;align-self:flex-start}
+ .shell>.side .side-compact-logo{display:block;width:28px;height:28px;transition:opacity .16s ease}
+ .shell>.side .side-logo .logo-lockup{position:absolute;left:0;top:1px;height:26px;max-width:none;opacity:0;transition:opacity .16s ease}
+ /* 메뉴·검색: 아이콘이 64px 레일 가운데에 오도록 왼쪽 여백 고정 (안쪽 너비 40px, 아이콘 16px) */
+ .shell>.side .side-search,.shell>.side .side-item{justify-content:flex-start;padding-inline:12px;white-space:nowrap}
+ .shell>.side .side-menu svg,.shell>.side .side-search svg{flex-shrink:0}
+ /* 사용자: 아바타(30px)가 가운데 오도록 여백 고정, 이름 영역은 항상 자리를 차지해 높이가 변하지 않음 */
+ .shell>.side .side-user{justify-content:flex-start;padding-inline:5px}
+ .shell>.side .side-avatar{flex-shrink:0}
+ .shell>.side .side-user-info{display:block}
+ .shell>.side .side-expand-only{display:block;flex-shrink:0}
+ .shell>.side .side-user-info>span{text-overflow:clip}
+
+ .shell>.side:is(:hover,:has(:focus-visible),:has(.menu)){width:232px;box-shadow:12px 0 28px #0003;transition-delay:.06s}
+ .shell>.side:is(:hover,:has(:focus-visible),:has(.menu)) :is(.side-label,.side-menu em,.side-user-info,.side-expand-only,.side-group){opacity:1;transition:opacity .2s ease .1s}
+ .shell>.side:is(:hover,:has(:focus-visible),:has(.menu)) .side-group{visibility:visible}
+ .shell>.side:is(:hover,:has(:focus-visible),:has(.menu)) .side-logo .logo-lockup{opacity:1;transition-delay:.08s}
+ .shell>.side:is(:hover,:has(:focus-visible),:has(.menu)) .side-compact-logo{opacity:0;transition-delay:.08s}
+}
+@media(prefers-reduced-motion:reduce){.shell>.side{transition:none}}
+
+/* Black surfaces and a softer halftone keep the rail behind the workspace. */
+.shell>.side{background:#05070b}
+.shell>.side .side-dots{opacity:.4}
+.shell>.side .side-item{color:#a4b4cc}
+.shell>.side .side-item:hover{background:#0c1420;color:#e4f0ff}
+.shell>.side .side-item-on,.shell>.side .side-item-on:hover{background:#101d31;color:#d5e5ff;box-shadow:inset 0 0 0 1px #25446c}
+.shell>.side .side-search{background:#0a0e15;color:#92a7c4;box-shadow:inset 0 0 0 1px #1a2534}
+.shell>.side .side-search:hover{background:#0c1420;color:#e4f0ff}
+.shell>.side .side-group{color:#6c89ad}
+.shell>.side .side-user{color:#8fa7c7}
+.shell>.side .side-user:hover{background:#0c1420}
+.shell>.side .side-avatar{background:#101c2d}
+@media screen and (min-width:901px){
+ .shell>.side:not(:hover):not(:has(:focus-visible)):not(:has(.menu)) .side-search{background:transparent;box-shadow:none}
+}
+
+/* Label width changes must not create a native scrollbar while the rail opens. */
+.shell>.side .side-menu{scrollbar-width:none}
+.shell>.side .side-menu::-webkit-scrollbar{display:none;width:0;height:0}
+@media screen and (min-width:901px){
+ .shell>.side .side-menu{overflow-x:hidden;overflow-y:auto;padding-bottom:0;mask-image:none;-webkit-mask-image:none}
+ .shell>.side .side-label{min-width:0}
+}
+
+/* Guide lives above the account controls, clear of the chat window action. */
+/* 고객센터 링크 (2026-12-04): 화면 가이드 버튼 자리. 메뉴 항목과 같은 모양, 아이콘이 줄어들지 않게 */
+.shell>.side .side-support{display:flex;align-items:center;gap:10px;width:100%;height:38px;flex:none;margin:0 0 9px;overflow:hidden}
+.shell>.side .side-support svg{flex-shrink:0}
+@media screen and (max-width:900px){
+ .shell>.side:has(.side-support){display:grid;grid-template-columns:minmax(0,1fr) auto;padding-right:16px}
+ .shell>.side:has(.side-support)>.side-logo{grid-column:1;grid-row:1}
+ .shell>.side:has(.side-support)>.side-menu{grid-column:1/-1;grid-row:2}
+ .shell>.side .side-support{grid-column:2;grid-row:1;align-self:center;justify-self:end;width:34px;height:34px;margin:0;padding:0;justify-content:center}
+ .shell>.side .side-support>.side-label{display:none}
+}
+/* 사용자 칸 역할 칩 N2 (2026-12-04) */
+.shell>.side .side-role-chip{flex:none;padding:0 6px;border-radius:4px;background:#17304f;color:#9fc2ff;font-size:10.5px;font-weight:700;line-height:18px}

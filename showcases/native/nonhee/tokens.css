@@ -1,0 +1,25 @@
+:root {
+  --font-body: 'A2Z', 'Apple SD Gothic Neo', sans-serif;
+  --font-heading: 'A2Z', 'Apple SD Gothic Neo', sans-serif;
+  --font-manuscript: 'KoPub Batang', 'Apple SD Gothic Neo', serif;
+  --color-ink: #111111;
+  --color-muted: #62656a;
+  --color-border: #e5e5e5;
+  --color-surface: #ffffff;
+  --color-canvas: #f5f5f5;
+  --color-accent: #f4df96;
+  --color-accent-soft: #fff8df;
+  --color-accent-ink: #665014;
+  --color-accent-border: #dac471;
+  --color-error: #a62323;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --content-width: 1600px;
+}

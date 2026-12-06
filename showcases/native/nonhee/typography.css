@@ -1,0 +1,66 @@
+/* Light reading text, solid emphasis, and Black display titles use real font weights. */
+body {
+  font-weight: 300;
+}
+button,
+input,
+select,
+textarea,
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-body);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  font-weight: 700;
+}
+.hero h1,
+.section-heading h2,
+.start-copy h2,
+.public-heading,
+.legal-heading h1,
+.workspace-container h1,
+.review-intro h2,
+.foundations h1,
+.brand-name,
+.portfolio-example-brand {
+  font-weight: 900;
+}
+.button--primary {
+  font-weight: 700;
+}
+.button--secondary,
+.button--text,
+.header-login {
+  font-weight: 400;
+}
+.record-meta-line,
+.list-total,
+.review-intro p,
+.letter-paragraph p,
+.parent-message,
+.feedback-fields dd,
+.review-content .feedback-fields blockquote {
+  font-weight: 300;
+}
+.review-content .feedback-fields dt,
+.portfolio-example-feedback h5 {
+  font-weight: 400;
+}
+.review-content .student-feedback dd strong,
+.task-tabs button[aria-selected='true'],
+.feedback-tabs button[aria-selected='true'],
+.manuscript-card-description strong {
+  font-weight: 700;
+}
+.workspace-content--cards .photo-upload-copy strong {
+  font-weight: 700;
+}

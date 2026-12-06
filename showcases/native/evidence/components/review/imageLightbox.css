@@ -1,0 +1,10 @@
+.lightbox.lightbox-viewer{display:flex;flex-direction:column;justify-content:center;padding:24px;gap:16px;outline:none}
+.lightbox-viewport{width:100%;height:calc(100vh - 110px);overflow:auto;min-height:0}
+.lightbox.lightbox-viewer .lightbox-viewport img{display:block;margin:auto;max-width:none;max-height:none;object-fit:contain}
+.lightbox-viewer .lightbox-bar{flex:none;width:100%;justify-content:center;flex-wrap:wrap;gap:10px}
+.lightbox-viewer .lightbox-bar>span{max-width:min(40vw,480px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lightbox-viewer .lightbox-bar button{height:34px;width:34px;flex:none}.lightbox-viewer .lightbox-bar button:disabled{opacity:.35;cursor:default}
+.lightbox-viewer .lightbox-bar .lightbox-fit{width:auto;padding:0 12px;border-radius:18px}
+.lightbox-viewer output{min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:white}
+.lightbox-viewer button:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:600px){.lightbox.lightbox-viewer{padding:12px}.lightbox-viewer .lightbox-bar>span{max-width:100%;width:100%;text-align:center}.lightbox-viewport{height:calc(100dvh - 140px)}}

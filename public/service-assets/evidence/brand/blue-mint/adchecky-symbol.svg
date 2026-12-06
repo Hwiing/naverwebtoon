@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="108" viewBox="0 0 128 108" role="img" aria-label="애드체키 블루·민트 리본 심볼"><title>애드체키 블루·민트 리본 심볼</title><defs>
+<linearGradient id="rise" x1="13" y1="89" x2="65" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#4B28FF"/><stop offset=".48" stop-color="#4543FF"/><stop offset="1" stop-color="#2678FF"/></linearGradient>
+<linearGradient id="fold" x1="57" y1="16" x2="76" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#1475F6"/><stop offset="1" stop-color="#003EC8"/></linearGradient>
+<linearGradient id="check" x1="68" y1="82" x2="110" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#1597E9"/><stop offset=".5" stop-color="#20D6DC"/><stop offset="1" stop-color="#62F2DB"/></linearGradient>
+<linearGradient id="dot" x1="115" y1="73" x2="96" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#287AFF"/><stop offset="1" stop-color="#4B28FF"/></linearGradient>
+</defs><g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M57 17 77 58" stroke="url(#fold)" stroke-width="29"/>
+<path d="M17 86 57 17" stroke="url(#rise)" stroke-width="29"/>
+<path d="M62 61 71 74Q73 78 77 72L108 33" stroke="url(#check)" stroke-width="27"/>
+</g>
+<circle cx="106" cy="89" r="13" fill="url(#dot)"/>
+</g></svg>

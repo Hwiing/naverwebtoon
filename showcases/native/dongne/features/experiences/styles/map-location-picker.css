@@ -1,0 +1,15 @@
+.map-location-picker { position: absolute; z-index: 20; left: 16px; bottom: 16px; display: flex; flex-direction: column; width: min(360px, calc(100% - 32px)); max-height: calc(100% - 96px); box-sizing: border-box; border: 1px solid var(--ui-line); border-radius: 16px; background: white; color: var(--ui-ink); box-shadow: 0 8px 28px #20364a29; overflow: hidden; }
+.map-location-picker header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 16px; border-bottom: 1px solid var(--ui-line); }
+.map-location-picker h2 { margin: 0; font-size: var(--text-body); line-height: 1.5; }
+.map-location-picker h2 span { color: var(--ui-primary-dark); }
+.map-location-picker header p { margin: 4px 0 0; color: var(--ui-muted); font-size: var(--text-caption); overflow-wrap: anywhere; }
+.map-location-picker-close { flex: 0 0 36px; width: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; background: var(--ui-canvas); color: var(--ui-ink); font-size: 24px; cursor: pointer; }
+.map-location-picker ul { margin: 0; padding: 6px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.map-location-picker li + li { border-top: 1px solid var(--ui-line); }
+.map-location-picker li button { display: flex; flex-direction: column; gap: 5px; width: 100%; min-height: 76px; padding: 12px 10px; border: 0; border-radius: 10px; background: white; color: var(--ui-ink); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.map-location-picker li strong { font-size: var(--text-small); line-height: 1.5; }
+.map-location-picker li span { font-size: var(--text-caption); line-height: 1.5; color: var(--ui-muted); }
+.map-location-picker li button:hover, .map-location-picker li button[aria-pressed=true] { background: var(--ui-canvas); }
+.map-location-picker button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.experience-map-surface:has(.map-location-picker) { z-index: 22; }
+@media (max-width: 640px) { .map-location-picker { left: 12px; bottom: 12px; width: calc(100% - 24px); max-height: calc(100% - 88px); } }

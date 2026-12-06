@@ -1,0 +1,91 @@
+.experience-header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--ui-line); background: white; z-index: 40; position: relative; }
+.experience-header .brand-lockup { min-width: 0; gap: 8px; }
+.experience-header .brand-lockup strong { font-size: var(--text-subheading); white-space: nowrap; }
+.experience-header .brand-symbol-wrap { width: 40px; height: 40px; }
+.experience-header .brand-symbol { width: 100%; height: 100%; object-fit: contain; }
+.experience-header .header-search-group { width: 100%; max-width: 420px; min-width: 0; margin: 0; justify-self: end; }
+.experience-header .header-search { display: flex; align-items: center; width: 100%; max-width: 520px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--ui-line); border-radius: 999px; background: var(--ui-canvas); padding: 0 12px; }
+.experience-header .header-search input { width: 100%; min-width: 0; border: 0; background: transparent; font-size: var(--text-body); color: var(--ui-ink); padding: 10px 4px; }
+.experience-header .header-search input::placeholder { font-size: var(--text-caption); }
+.experience-header .header-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.experience-header .header-actions > button { white-space: nowrap; min-height: 42px; padding: 10px 14px; border: 1px solid var(--ui-line); border-radius: 999px; font-size: var(--text-body); cursor: pointer; }
+.experience-header .header-actions .header-register-button { background: var(--ui-primary-dark); color: white; border-color: var(--ui-primary-dark); }
+.experience-header .header-actions .user-menu-shell { display: block; }
+.experience-header .header-login-button { background: white; color: var(--ui-ink); }
+.experience-header .header-submit-button { background: white; color: var(--ui-primary-dark); }
+@media(min-width: 1181px) and (max-width: 1380px) {
+  .experience-header { gap: 12px; padding-inline: 20px; }
+}
+@media(max-width: 1180px) {
+  .experience-header { grid-template-columns: auto 1fr auto; gap: 10px 16px; }
+  .experience-header .header-actions { grid-column: 3; grid-row: 1; }
+  .experience-header .header-search-group { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .experience-header .header-search { max-width: none; }
+}
+@media(max-width: 960px) {
+  .experience-header { grid-template-columns: 1fr auto; padding: 12px 16px; }
+  .experience-header .header-actions { grid-column: 2; }
+  .experience-header .brand-lockup strong { font-size: var(--text-lead); }
+  .experience-header .brand-symbol-wrap { width: 30px; height: 30px; }
+  .experience-header .header-actions > button { font-size: var(--text-caption); padding: 8px; min-height: 38px; }
+  .experience-header .header-actions { gap: 4px; }
+}
+
+@media(max-width: 600px) {
+  .experience-header { gap: 10px 6px; padding-inline: 12px; }
+  .experience-header .brand-lockup { gap: 4px; }
+  .experience-header .brand-lockup strong { font-size: var(--text-small); }
+  .experience-header .brand-symbol-wrap { width: 24px; height: 24px; }
+  .experience-header .header-actions > button { padding-inline: 6px; font-size: var(--text-caption); }
+  .experience-header .header-actions { gap: 3px; }
+}
+
+.experience-header .header-search-group { position: relative; }
+.experience-search-dropdown { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 100; max-height: min(480px, 65vh); overflow-y: auto; background: white; border: 1px solid var(--ui-line); border-radius: 14px; padding: 8px; box-shadow: 0 12px 32px #27364a24; }
+.experience-search-dropdown > p { margin: 8px; color: var(--ui-muted); font-size: var(--text-caption); line-height: 1.5; }
+.experience-search-dropdown button { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: white; color: var(--ui-ink); text-align: left; cursor: pointer; }
+.experience-search-dropdown button:hover, .experience-search-dropdown button[aria-selected=true] { background: var(--ui-primary-soft); }
+.experience-search-dropdown strong { font-size: var(--text-small); overflow-wrap: anywhere; }
+.experience-search-dropdown button span { font-size: var(--text-caption); color: var(--ui-muted); overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+
+.experience-header .header-actions .header-register-button:hover { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+
+/* Header typography. */
+.experience-header .brand-lockup strong { font-weight: var(--weight-brand); }
+.experience-header .header-actions > button { font-weight: var(--weight-medium); line-height: 1.4; }
+.experience-header .header-search input { font-weight: var(--weight-regular); }
+.experience-header .header-search input::placeholder { font-size: inherit; }
+
+@media (max-width: 960px) {
+  .experience-header .header-search input { font-size: var(--text-lead); }
+}
+
+.experience-page .mobile-category-page-list button.active { background: transparent; }
+
+.experience-header .user-menu-divider { width: 100%; margin: 6px 0; border: 0; border-top: 1px solid var(--ui-line); }
+
+/* Keep the header and browsing workspace on the same centered content axis. */
+.experience-page { --site-content-width: 1480px; --site-gutter: clamp(28px, 3vw, 48px); }
+.experience-header { padding-inline: max(var(--site-gutter), calc((100% - var(--site-content-width)) / 2)); }
+.category-artwork { position: relative; display: inline-block; flex: 0 0 28px; width: 28px; height: 28px; overflow: hidden; }
+.category-artwork img { position: absolute; top: -25%; width: 600%; height: 150%; max-width: none; object-fit: fill; pointer-events: none; }
+.mobile-category-page-list .category-artwork { flex-basis: 40px; width: 40px; height: 40px; }
+@media (max-width: 1380px) and (min-width: 1181px) {
+  .experience-header { gap: 12px; }
+  .experience-header .category-artwork { flex-basis: 24px; width: 24px; height: 24px; }
+}
+@media (max-width: 960px) {
+  .experience-page { --site-gutter: 20px; }
+}
+@media (max-width: 600px) {
+  .experience-page { --site-gutter: 16px; }
+  .experience-header .category-artwork { flex-basis: 22px; width: 22px; height: 22px; }
+}
+
+.experience-header .header-search:focus-within { border-color: var(--ui-line); box-shadow: none; outline: none; }
+.experience-header .header-search input:focus { outline: none; box-shadow: none; }
+.experience-header .header-search:has(input:focus-visible) .header-search-icon { color: var(--ui-ink); }
+
+@media (max-width: 960px) {
+  .experience-header .header-search input::placeholder { font-size: var(--text-small); }
+}

@@ -18,6 +18,9 @@ const largestValue = computed(() =>
         <strong>{{ metric.value }}</strong><span>{{ metric.label }}</span>
       </div>
     </div>
+    <p v-if="research.outcome" class="research-outcome">
+      {{ research.outcome }}
+    </p>
     <div class="study-tabs" aria-label="실험 기록 선택">
       <button
         v-for="(item, index) in research.studies"
@@ -69,12 +72,6 @@ const largestValue = computed(() =>
     </div>
     <div class="study-footnote">
       <p>{{ study.note }}</p>
-      <a
-        :href="`${research.repository}/blob/${research.revision}/${study.source}`"
-        target="_blank"
-        rel="noopener noreferrer"
-        >실험 기록</a
-      >
     </div>
   </section>
 </template>

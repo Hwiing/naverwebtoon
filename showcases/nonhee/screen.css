@@ -1,0 +1,193 @@
+@font-face {
+  font-family: MaruBuri;
+  src: url("/fonts/MaruBuri-Regular.woff2");
+}
+@font-face {
+  font-family: MaruBuri;
+  src: url("/fonts/MaruBuri-Bold.woff2");
+  font-weight: 700;
+}
+:root {
+  --font-body: MaruBuri, serif;
+  --font-title: MaruBuri, serif;
+  --font-ui: MaruBuri, serif;
+}
+body {
+  font-family: MaruBuri, serif;
+  background: #f8f9f5;
+}
+.nonhee-workspace {
+  max-width: 1360px;
+  margin: auto;
+  padding: 34px 34px 42px;
+}
+.workspace-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+.workspace-heading h1 {
+  font-size: 27px;
+  margin: 7px 0 0;
+  color: #233c2f;
+  letter-spacing: -1px;
+}
+.workspace-heading .muted {
+  font-size: 13px;
+}
+.sample-indicator {
+  font-size: 12px;
+  color: #7a8c7a;
+  border: 1px solid #d7e1d3;
+  padding: 6px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.live-writing-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+.original-photo,
+.review-paper {
+  background: #fff;
+  border: 1px solid #e0e7db;
+  border-radius: 8px;
+  min-width: 0;
+}
+.original-photo {
+  padding: 19px;
+}
+.original-photo .panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.original-photo .panel-header h2 {
+  font-size: 15px;
+  margin: 0;
+}
+.original-photo .panel-header span {
+  font-size: 11px;
+  color: #98a58d;
+}
+.original-photo > img {
+  width: 100%;
+  margin: 19px 0 17px;
+  box-shadow: 0 3px 15px #233e2310;
+}
+.original-photo > button {
+  width: 100%;
+  font-size: 13px;
+}
+.review-paper {
+  padding: 25px;
+}
+.review-paper .review-intro h2 {
+  font-size: 22px;
+}
+.review-paper .task-tabs {
+  flex-wrap: wrap;
+}
+.review-paper .task-tabs button {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.review-paper .spelling-comparison {
+  gap: 20px;
+}
+.review-paper .spelling-comparison h3 {
+  font-size: 14px;
+}
+.review-paper .spelling-comparison .transcription-text {
+  font-size: 16px;
+  line-height: 2.2;
+  white-space: pre-wrap;
+}
+.service-review-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+.service-review-actions button {
+  font-size: 13px;
+}
+.transcript-editor {
+  display: block;
+  font-size: 12px;
+  margin-top: 18px;
+  color: #72836a;
+}
+.transcript-editor textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  border: 1px solid #c8d7bd;
+  border-radius: 4px;
+  font:
+    14px/1.9 MaruBuri,
+    serif;
+  resize: vertical;
+}
+.site-header .main-navigation {
+  max-width: 1360px;
+}
+.site-header .header-add-student,
+.site-header .header-actions > .button:last-child {
+  display: none;
+}
+@media (max-width: 800px) {
+  .nonhee-workspace {
+    padding: 24px 18px;
+  }
+  .workspace-heading h1 {
+    font-size: 22px;
+  }
+  .live-writing-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .review-paper {
+    padding: 18px;
+  }
+  .review-paper .spelling-comparison {
+    grid-template-columns: 1fr;
+  }
+  .review-paper .task-tabs {
+    gap: 7px;
+  }
+}
+@media (max-width: 600px) {
+  .live-writing-layout {
+    grid-template-columns: 1fr;
+  }
+  .original-photo > img {
+    max-height: 210px;
+    object-fit: contain;
+    margin: 12px 0;
+  }
+  .original-photo {
+    padding: 16px;
+  }
+  .workspace-heading h1 {
+    font-size: 20px;
+  }
+  .review-paper .review-intro h2 {
+    font-size: 19px;
+  }
+  .review-paper .spelling-comparison .transcription-text {
+    font-size: 15px;
+  }
+  .service-review-actions {
+    justify-content: stretch;
+  }
+  .service-review-actions button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,45 @@
+/* Shared controls for experience forms and panels; service introduction is independent. */
+.experience-page :is(.form-card, .right-saved-panel, .results-card, .experience-operations, .experience-user-actions) button {
+  min-height: 42px; padding: 10px 16px; border: 1px solid var(--ui-line); border-radius: 12px;
+  background: var(--ui-surface); color: var(--ui-ink); font: inherit; font-size: var(--text-body); font-weight: var(--weight-medium); cursor: pointer;
+}
+.experience-page :is(.form-card, .right-saved-panel, .results-card, .experience-operations) button:hover { background: var(--ui-primary-soft); border-color: var(--ui-primary); }
+.experience-page :is(.form-card, .experience-operations) :is(button[type=submit], .button-primary) { background: var(--ui-primary-dark); border-color: var(--ui-primary-dark); color: white; }
+.experience-page :is(.form-card, .experience-operations) button:disabled { opacity: .5; cursor: not-allowed; }
+.experience-page :is(.form-card, .experience-operations) label { display: block; margin: 0; color: var(--ui-ink); font-size: var(--text-body); font-weight: var(--weight-medium); line-height: 1.6; }
+.experience-page :is(.form-card, .experience-operations) :where(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; margin-top: 8px; padding: 12px 14px;
+  border: 1px solid var(--ui-line); border-radius: 12px; background: white; color: var(--ui-ink); font: inherit; font-size: var(--text-body);
+}
+.experience-page :is(.form-card, .experience-operations) textarea:not([type]) { min-height: 120px; resize: vertical; }
+.experience-page :is(.form-card, .experience-operations) select[multiple] { min-height: 170px; }
+.experience-page :is(.form-card, .experience-operations) :is(input[type=checkbox], input[type=radio]) { width: 18px; height: 18px; margin: 0 8px 0 0; vertical-align: middle; accent-color: var(--ui-primary-dark); }
+.experience-page :is(.form-card, .experience-operations) form { display: grid; gap: 22px; margin: 24px 0; }
+.experience-page :is(.form-card, .experience-operations) form p { margin: 0; color: var(--ui-muted); font-size: var(--text-small); line-height: 1.7; }
+.experience-page :is(.form-card, .experience-operations) fieldset { min-width: 0; margin: 12px 0; padding: 20px; border: 1px solid var(--ui-line); border-radius: 16px; }
+.experience-page :is(.form-card, .experience-operations) fieldset > label + label { margin-top: 18px; }
+.experience-page :is(.form-card, .experience-operations) legend { padding: 0 8px; font-weight: var(--weight-bold); }
+.experience-page :is(.form-card, .experience-operations) article { padding: 20px 0; border-top: 1px solid var(--ui-line); }
+.experience-page :is(.form-card, .right-saved-panel, .left-guide-panel, .experience-operations) a:not(.experience-card):not(.sidebar-footer-link) { color: var(--ui-primary-dark); font-weight: var(--weight-medium); text-decoration: none; }
+.experience-page :is(.form-card, .right-saved-panel, .left-guide-panel, .experience-operations) a:hover { text-decoration: underline; }
+.experience-page .experience-action-link { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 16px; box-sizing: border-box; border: 1px solid var(--ui-line); border-radius: 12px; background: white; }
+.experience-page .form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.experience-page:not(.about-mode) :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid var(--ui-primary); outline-offset: 3px; }
+.experience-page .account-route-main { box-sizing: border-box; min-height: calc(100dvh - 88px); padding: 40px 24px 80px; background: var(--ui-canvas); }
+.experience-page .account-route-main > :is(.form-card, .right-saved-panel) { width: 100%; max-width: 760px; margin: 0 auto; padding: 40px; }
+.experience-page .form-card { box-sizing: border-box; padding: 24px; border: 1px solid var(--ui-line); border-radius: 24px; background: white; box-shadow: var(--ui-shadow); }
+.experience-page .experience-operations { box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+.experience-page .provider-management-main { max-width: 1008px; }
+.experience-page .provider-management-main > .form-card.provider-verification-card { max-width: 840px; margin: 24px auto; }
+.experience-page .experience-operations > .form-card { margin: 24px 0; padding: 32px; }
+.experience-page .experience-operations nav button[aria-current=step] { border-color: var(--ui-primary); background: var(--ui-primary-soft); color: var(--ui-primary-dark); }
+@media(max-width: 640px) {
+  .experience-page .account-route-main, .experience-page .experience-operations { padding: 24px 16px 48px; }
+  .experience-page .account-route-main > :is(.form-card, .right-saved-panel), .experience-page .experience-operations > .form-card { padding: 24px 20px; border-radius: 20px; }
+  .experience-page .form-actions > button { flex: 1; }
+}
+
+.experience-page .form-card a.primary-modal-button { background: var(--ui-primary); border-color: var(--ui-primary); color: white; }
+.experience-page .form-card a.primary-modal-button:hover { background: var(--ui-primary-hover); text-decoration: none; }
+
+.experience-page .experience-operations > section.experience-operations { max-width: none; padding: 24px 0; }

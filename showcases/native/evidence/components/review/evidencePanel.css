@@ -1,0 +1,67 @@
+/* 심결례 근거 패널 — 스토리북 review-detail-huly 시안 (brand-tone) 기준 */
+.rw-evidence.ev{padding-left:0;margin-left:0;background:#fff;border:1px solid #e0e4ea;border-radius:9px;box-shadow:0 2px 3px #18243705,0 7px 18px -13px #18243725;overflow:visible}
+.ev-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #dce2ea;color:#26374f;border-radius:9px 9px 0 0}
+.ev-head>span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
+.ev-head>span svg{color:#075df5}
+.ev-head>b{font-size:11px;font-weight:500;color:#6b778b;font-variant-numeric:tabular-nums}
+.ev-head>button{margin-left:auto;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:4px;background:none;color:#8493a8;cursor:pointer}
+.ev-head>button:hover{background:#edf2f8;color:#075df5}
+.ev-intro{padding:15px 17px 12px}
+.ev-intro>small{font-size:10px;color:#6b778b}
+.ev-intro h3{margin:4px 0 0;font-size:15px;font-weight:600;color:#253249}
+.ev-intro>span{display:block;margin-top:5px;font-size:11px;line-height:1.6;color:#6b778b;word-break:keep-all}
+.ev-case-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 12px}
+.ev-case-tabs button{padding:5px 10px;font-size:11px;font-weight:600;color:#697586;border:1px solid #e0e4ea;border-radius:5px;background:#fff;cursor:pointer}
+.ev-case-tabs button[aria-pressed=true]{background:#172130;color:#fff;border-color:#172130}
+.ev-tabs{display:flex;gap:20px;padding:0 17px;border-bottom:1px solid #dce2ea}
+.ev-tabs button{position:relative;padding:9px 0;border:0;background:none;font-size:12px;font-weight:600;color:#738096;cursor:pointer}
+.ev-tabs button[aria-selected=true]{color:#075df5;font-weight:700}
+.ev-tabs button[aria-selected=true]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#075df5}
+.rw-evidence.ev .ev-body{flex:1;min-height:0;overflow-y:auto;padding:6px 17px 18px;border-top:0}
+.ev-case{padding-top:12px}
+.ev-case-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:10px;color:#6c788b}
+.ev-chip{margin-left:auto;padding:2px 6px;border-radius:4px;background:#f3f5f8;color:#6c788b;font-size:9px;white-space:nowrap}
+.ev-chip.is-ok{background:#e9f7f1;color:#1d7a55}
+.ev-case h4{margin:9px 0 5px;font-size:13px;line-height:1.5;font-weight:600;color:#253249;word-break:keep-all}
+.ev-case>p{margin:0;font-size:12px;line-height:1.85;color:#515f73;word-break:keep-all}
+.ev-case>p.ev-case-issue{color:#253249;font-weight:500;margin-bottom:4px}
+.ev-case dl{margin:12px 0 0}
+.ev-case dl>div{display:grid;grid-template-columns:1fr;gap:3px;margin-top:12px;font-size:12px;line-height:1.8}
+.ev-case dt{color:#516780;font-weight:600}
+.ev-case dl>div+div dt{color:#4e596a}
+.ev-case dd{margin:0;color:#515f73;word-break:keep-all}
+.ev-text-button{margin-top:14px;padding:0;border:0;background:none;color:#4c657f;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ev-text-button:hover{color:#075df5}
+.ev-takeaway{margin-top:18px;padding:12px 14px;border:1px solid #dce2ea;border-radius:8px;background:#f3f5f8}
+.ev-takeaway span{font-size:10px;font-weight:600;color:#4f607b}
+.ev-takeaway p{margin:5px 0 0;font-size:12px;line-height:1.85;color:#536078;word-break:keep-all}
+.ev-doc{margin-top:12px;border:1px solid #e0e4ea;border-radius:7px;overflow:hidden}
+.ev-doc-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#eef1f5;color:#6c788b;font-size:10px}
+.ev-doc-bar b{margin-left:auto;font-weight:500;font-size:9px}
+.ev-paper{padding:18px 18px 22px;background:#fff;font-size:12px;line-height:1.85;color:#3e4b5e}
+.ev-paper h3{margin:0;font-size:14px;font-weight:700;color:#1d2838;word-break:keep-all}
+.ev-paper-meta{margin:4px 0 0;font-size:10px;color:#8592a5}
+.ev-paper h5{margin:16px 0 4px;font-size:11px;font-weight:700;color:#253249}
+.ev-paper p{margin:0;word-break:keep-all}
+.ev-paper mark{display:block;padding:8px 10px;border-left:2px solid #075df5;background:#eef4ff;color:#253249}
+.ev-muted{color:#8592a5}
+.ev-expand{display:flex;align-items:center;justify-content:space-between;margin:0;padding:12px 17px;border:0;border-top:1px solid #dce2ea;background:none;color:#4c657f;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;border-radius:0 0 9px 9px}
+.ev-expand:hover{color:#075df5;background:#f7f9fc}
+.ev-expand.is-off{color:#9aa5b5;cursor:default;font-weight:500}
+.ev-expand.is-off:hover{background:none}
+.ev-empty{padding:28px 20px;text-align:center;color:#6b778b}
+.ev-empty svg{color:#9aa8bc}
+.ev-empty h4{margin:10px 0 6px;font-size:13px;color:#253249}
+.ev-empty p{margin:0;font-size:12px;line-height:1.8;word-break:keep-all}
+.ev-empty span{display:block;margin-top:12px;font-size:11px;color:#4f607b}
+/* 판단 요지: 인용 상자 대신 의결서 문단 (명조, 들여쓰기, 출처는 아래 한 줄) */
+.ev-paper .ev-excerpt { margin: 0; }
+.ev-paper .ev-excerpt blockquote { margin: 0; padding: 0; border: 0; background: none; font-family: 'Noto Serif KR', 'AppleMyungjo', 'Nanum Myeongjo', serif; font-size: 13.5px; line-height: 1.95; color: #232a35; text-indent: 1em; word-break: keep-all; }
+.ev-paper .ev-excerpt figcaption { margin-top: 8px; font-size: 11px; color: #8a95a5; }
+.ev-paper .ev-excerpt figcaption::before { content: '— '; }
+.ev-empty > svg { display: block; margin: 0 auto; }
+/* 참고 이슈 창: 심결례 근거가 아님을 머리에서 한 번 안내 */
+.ev-issue-note{margin:0 16px 12px;padding:10px 12px;border-radius:8px;background:#f5f6f9;color:#5f6c7e;font-size:12.5px;line-height:1.6}
+.ev[data-variant=issues] .ev-head span svg{color:#8a95a5}
+/* 사례 탭 숫자 (2026-12-02): 1 2 3 */
+.ev-case-tabs button{min-width:30px;height:30px;padding:0 8px;display:inline-grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;border-radius:7px}

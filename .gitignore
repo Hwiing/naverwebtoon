@@ -2,6 +2,7 @@ node_modules/
 dist/
 .qa/
 maruburi.zip
+user.md
 *.log
 *.local
 *.tsbuildinfo

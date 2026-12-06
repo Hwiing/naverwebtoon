@@ -1,0 +1,189 @@
+/* 마케팅 결과 화면 · 대화형 (crx-). Storybook C안(chatReview.css cc-)과 같은 틀 */
+
+.crx-status { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; font-size: 14px; color: var(--color-ink); }
+
+.crx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+@media (max-width: 1100px) { .crx { grid-template-columns: minmax(0, 1fr); } .crx-ad { position: static; } }
+/* 대화창을 넓혀 본문이 좁아지면 광고 위 · 쟁점 아래 한 줄로 */
+@container (max-width: 860px) { .crx { grid-template-columns: minmax(0, 1fr); } .crx-ad { position: static; } }
+/* 긴 문구·URL·파일명이 상자 밖으로 나가지 않게 */
+.crx, .crx * { min-width: 0; }
+.crx-text, .crx-q, .crx-body, .crx-prec, .crx-read { overflow-wrap: anywhere; }
+
+/* 대화 사이드바: 화면 오른쪽 끝에 붙는다. 본문·하단 막대는 그만큼 비켜 선다. 도움말(?) 버튼은 어느 화면이든 오른쪽 위 고정 */
+:root { --dock-w: 380px; }
+.page-paper.has-dock { margin-left: 24px; margin-right: calc(var(--dock-w) + 24px); width: auto; max-width: none; min-width: 0; container-type: inline-size; }
+body:has(.crx-dock) .action-bar { right: var(--dock-w); }
+
+/* 광고 */
+.crx-ad { position: sticky; top: 20px; }
+.crx-ad .ad-canvas { max-width: 100%; }
+.crx-ad-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}.crx-ad-head h2{font-size:13px;font-weight:600;color:var(--color-muted)}
+.crx-text{white-space:pre-wrap}
+.crx-text { margin: 0; padding: 22px 24px; border-radius: 10px; background: #fafbfc; font-family: var(--font-ad); font-weight: 700; color: var(--color-ink); word-break: keep-all; letter-spacing: -.03em; box-shadow: 0 0 0 1px var(--color-line); }
+.crx-read-btn { margin-top: 10px; display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; color: var(--color-muted); }
+.crx-read { margin-top: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-surface); border: 1px solid var(--color-line); font-size: 13px; line-height: 1.6; }
+.crx-read span { display: block; margin-top: 6px; font-size: 12px; color: var(--color-faint); }
+.crx-read-note{font-size:12px;line-height:1.65;color:var(--color-muted);margin:8px 0 16px}
+
+/* 번호: 글자 위에 겹치지 않고 문구 바로 뒤, 글자 높이 가운데 */
+.crx-text.poster-xl { font-size: 34px; line-height: 1.45; }
+.crx-text.poster-lg { font-size: 26px; line-height: 1.5; }
+.crx-text.poster-md { font-size: 19px; line-height: 1.7; }
+.crx-text .mark { white-space: normal; }
+.crx-text .mark-dot { position: relative; top: -.1em; right: auto; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  margin-left: 6px; width: 20px; height: 20px; font-size: 11.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* 쟁점 */
+.crx-list { display: grid; gap: 8px; }
+.crx-claim { border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--color-line); cursor: pointer; transition: box-shadow .15s; }
+.crx-claim:hover { box-shadow: 0 0 0 1px var(--color-blue-200); }
+.crx-claim.on { box-shadow: 0 0 0 1.5px var(--color-blue-200), 0 2px 10px rgba(15, 23, 42, .05); cursor: default; }
+.crx-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.crx-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+  font-size: 12px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-muted); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.crx-claim.on .crx-num { background: var(--hl-dot); color: #fff; box-shadow: none; }
+.crx-q { flex: 1; min-width: 0; font-weight: 600; font-size: 14.5px; }
+.crx-chip { padding: 1px 7px; border-radius: 4px; background: var(--color-blue-50); color: var(--color-blue-ink); font-size: 11.5px; white-space: nowrap; }
+.crx-body { padding: 0 16px 16px 46px; font-size: 13.5px; line-height: 1.65; }
+.crx-why { color: var(--color-muted); }
+.crx-k { margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--color-blue-ink); }
+.crx-dir { margin-top: 2px; }
+.crx-ex { margin-top: 8px; padding: 8px 12px; border-radius: 6px; background: var(--color-subtle); }
+.crx-ex span { margin-right: 8px; padding: 0 5px; border-radius: 3px; font-size: 11px; color: var(--color-muted); box-shadow: inset 0 0 0 1px var(--color-line); }
+.crx-todo { margin-top: 6px; padding-left: 18px; list-style: disc; color: var(--color-ink); }
+.crx-none { margin-top: 12px; font-size: 12.5px; color: var(--color-muted); }
+.crx-basis { margin-top: 12px; font-size: 12px; color: var(--color-faint); }
+.crx-empty { padding: 24px; border-radius: 10px; background: var(--color-surface); font-size: 14px; color: var(--color-muted); }
+.crx-disclaimer { margin-top: 14px; font-size: 12px; color: var(--color-faint); }
+
+.crx-wait { padding: 22px; border-radius: 10px; box-shadow: 0 0 0 1px var(--color-line); display: grid; gap: 10px; }
+.crx-wait-line { height: 12px; border-radius: 6px; background: var(--color-subtle); }
+.crx-wait-line.short { width: 60%; }
+.crx-wait p { margin-top: 6px; font-size: 13px; color: var(--color-muted); }
+
+/* 심결례 */
+.crx-precs { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-line); cursor: default; }
+.crx-precs-title { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.crx-precs-title span { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--color-blue-50); color: var(--color-blue-ink); font-size: 11px; }
+.crx-prec { margin-top: 8px; padding: 12px 14px; border-radius: 8px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-blue-200); }
+.crx-prec header { display: flex; align-items: flex-start; gap: 8px; }
+.crx-prec-who { flex: 1; min-width: 0; font-weight: 600; font-size: 13.5px; }
+.crx-prec-who span { display: block; font-weight: 400; font-size: 11.5px; color: var(--color-faint); }
+.crx-prec header a { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--color-blue-ink); }
+.crx-nolink { flex: none; font-size: 12px; color: var(--color-faint); }
+.crx-prec-ad { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--color-line); font-family: var(--font-ad); font-size: 14px; }
+.crx-prec-sum { margin-top: 8px; font-size: 13px; }
+.crx-prec-sum .vd-sum { margin: 0 6px 0 0; }
+.crx-prec-diff { margin-top: 6px; font-size: 12.5px; color: var(--color-muted); }
+.crx-prec-diff b { margin-right: 8px; font-weight: 500; color: var(--color-faint); }
+.crx-more { margin-top: 8px; width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; background: var(--color-subtle); font-size: 12.5px; font-weight: 600; color: var(--color-blue-ink); text-align: left; }
+.crx-more:hover { background: var(--color-blue-50); }
+/* 카드 머리줄의 ‘사건 상세’: 한 줄을 다 차지하면 사건 제목 칸이 0이 된다 */
+.crx-prec header .crx-more { flex: none; width: auto; margin-top: 0; padding: 3px 8px; font-size: 12px; white-space: nowrap; }
+.crx-prec header .vd-unv { flex: none; margin-left: 0; }
+.crx-more small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 400; color: var(--color-muted); }
+.crx-more svg { flex: none; }
+
+/* 대화 */
+.crx-dock { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; width: var(--dock-w); display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--color-line); }
+/* 너비 조절 손잡이: 왼쪽 가장자리 8px. 올리면 블루 선 */
+.crx-resize { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; cursor: col-resize; z-index: 1; touch-action: none; }
+.crx-resize::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; transition: background .15s; }
+.crx-resize:hover::after, .crx-resize:focus-visible::after, .crx-resizing .crx-resize::after { background: var(--color-blue); }
+.crx-resize:focus-visible { outline: none; }
+body.crx-resizing { cursor: col-resize; user-select: none; }
+.crx-chat-head { display: flex; justify-content: center; align-items: center; height: 64px; flex: none; border-bottom: 1px solid var(--color-line); }
+.crx-chat-head img { height: 24px; width: auto; }
+.crx-thread { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.crx-msg { max-width: 92%; font-size: 13.5px; line-height: 1.6; white-space: pre-line; }
+.crx-msg.me { align-self: flex-end; padding: 8px 12px; border-radius: 10px 10px 2px 10px; background: var(--color-subtle); }
+.crx-msg.ai { align-self: flex-start; padding-left: 12px; border-left: 2px solid var(--color-blue-200); }
+.crx-block { margin-top: 6px; padding: 10px 12px; border-radius: 8px; background: var(--color-subtle); }
+.crx-block pre { max-height: 260px; overflow: auto; margin: 0; font: inherit; font-size: 12.5px; white-space: pre-wrap; word-break: keep-all; }
+.crx-block button { margin-top: 8px; padding: 3px 10px; border-radius: 6px; font-size: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); }
+.crx-file { margin-top: 4px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--color-muted); }
+.crx-refs { margin-top: 8px; display: grid; gap: 6px; }
+.crx-refs li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.crx-refs li span:not([class]) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crx-refs button { flex: none; padding: 1px 8px; border-radius: 4px; background: var(--color-blue-50); color: var(--color-blue-ink); font-size: 12px; font-weight: 600; }
+.crx-refs button:hover { background: var(--color-blue-200); }
+.crx-quick { display: flex; gap: 6px; padding-left: 14px; }
+.crx-quick button { padding: 5px 10px; border-radius: 99px; font-size: 12.5px; box-shadow: inset 0 0 0 1px var(--color-line); background: #fff; }
+.crx-quick button:hover { box-shadow: inset 0 0 0 1px var(--color-blue-200); color: var(--color-blue-ink); }
+
+.crx-loading { display: flex; align-items: center; gap: 10px; color: var(--color-muted); }
+.crx-dots { display: inline-flex; gap: 4px; }
+.crx-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-blue-ink); opacity: .25; animation: crx-dot 1.2s infinite ease-in-out; }
+.crx-dots i:nth-child(2) { animation-delay: .15s; }
+.crx-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes crx-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.crx-composer { display: flex; align-items: flex-end; gap: 8px; margin: 12px; padding: 8px 8px 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--color-line); }
+.crx-composer textarea { flex: 1; resize: none; border: 0; outline: 0; font-size: 13.5px; line-height: 1.5; padding: 5px 0; background: transparent; }
+.crx-send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--color-blue); color: #fff; }
+.crx-send:disabled { opacity: .4; }
+.crx-composer.is-busy { opacity: .6; }
+.crx-after { margin: 0; padding: 12px 16px; border-top: 1px solid var(--color-line); font-size: 12px; line-height: 1.55; color: var(--color-faint); }
+
+/* 채팅의 '쟁점 N' → 광고·쟁점 번호에 링이 두 번 번진다 */
+.crx-flash { animation: crx-ring 1s ease-out 2; }
+@keyframes crx-ring { 0% { box-shadow: 0 0 0 0 rgba(38, 120, 255, .45); } 100% { box-shadow: 0 0 0 9px rgba(38, 120, 255, 0); } }
+@media (prefers-reduced-motion: reduce) { .crx-flash { animation: none; } .crx-dots i { animation: none; opacity: .6; } }
+
+/* 대화 첨부: 입력창 위 칩, 아래 줄에 클립·보내기. 사이드바에 끌어 놓으면 전체가 받는 자리로 바뀐다 */
+.crx-composer { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; }
+.crx-composer textarea { padding: 4px 4px 0; }
+.crx-composer-bar { display: flex; justify-content: space-between; align-items: center; }
+.crx-clip { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--color-muted); }
+.crx-clip:hover:not(:disabled) { background: var(--color-subtle); color: var(--color-blue-ink); }
+.crx-clip:disabled { opacity: .35; }
+.crx-attach { display: flex; flex-wrap: wrap; gap: 6px; }
+.crx-attach li { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 4px 4px 4px 8px; border-radius: 6px; background: var(--color-blue-50); color: var(--color-blue-ink); font-size: 12px; }
+.crx-attach span { min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crx-attach small { color: var(--color-muted); font-size: 11px; }
+.crx-attach button { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; color: var(--color-muted); }
+.crx-attach button:hover { background: #fff; color: var(--color-ink); }
+.crx-msg .crx-file { display: flex; width: fit-content; max-width: 100%; margin-top: 6px; padding: 3px 8px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); }
+.crx-msg.me p + .crx-file, .crx-msg .crx-file + .crx-file { margin-top: 4px; }
+.crx-drop { position: absolute; inset: 64px 12px 12px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 12px; border: 2px dashed var(--color-blue); background: rgba(240, 246, 255, .92); color: var(--color-blue-ink); font-size: 13.5px; font-weight: 600; pointer-events: none; }
+
+/* 대화창을 넓혀 하단 막대가 좁아져도 버튼 글자는 한 줄, 안내 문구가 먼저 줄어든다 */
+body:has(.crx-dock) .action-bar-inner { padding: 0 24px; gap: 12px; }
+body:has(.crx-dock) .action-bar-inner > :first-child { min-width: 0; font-size: 12.5px; }
+body:has(.crx-dock) .action-bar-inner button, body:has(.crx-dock) .action-bar-inner a { white-space: nowrap; flex: none; }
+.crx-read-btn { display: flex; }
+
+/* ---------- 법령 기준(판단 틀): 요건별 답과 결론. 결론 색은 판정 색과 같은 체계 ---------- */
+.crx-frame { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-line); cursor: default; }
+.crx-frame-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.crx-frame-head .crx-k { margin-top: 0; }
+.crx-frame-basis { font-size: 11.5px; color: var(--color-faint); }
+.crx-frame-sum { margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.55; }
+.crx-frame-sum b { margin-right: 8px; font-weight: 600; }
+.crx-frame-risk { background: var(--color-danger-soft); color: var(--color-ink); }
+.crx-frame-risk b { color: var(--color-danger-ink); }
+.crx-frame-open { background: var(--color-hold-soft); color: var(--color-ink); }
+.crx-frame-open b { color: var(--color-check-ink); }
+.crx-frame-clear { background: var(--color-ok-soft); color: var(--color-ink); }
+.crx-frame-clear b { color: var(--color-ok-ink); }
+.crx-reqs { margin-top: 10px; display: grid; gap: 10px; }
+.crx-req { display: grid; grid-template-columns: 20px 1fr; gap: 8px; }
+.crx-req-mark { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; }
+.crx-req.is-problem .crx-req-mark { background: var(--color-danger-soft); color: var(--color-danger-ink); }
+.crx-req.is-unknown .crx-req-mark { background: var(--color-hold-soft); color: var(--color-check-ink); }
+.crx-req.is-fine .crx-req-mark { background: var(--color-ok-soft); color: var(--color-ok-ink); }
+.crx-req.is-na .crx-req-mark { background: var(--color-subtle); color: var(--color-faint); }
+.crx-req-body { min-width: 0; }
+.crx-req-q { font-size: 13px; font-weight: 600; color: var(--color-ink); }
+.crx-req-key { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--color-hold-soft); color: var(--color-check-ink); font-size: 11px; font-weight: 600; vertical-align: 1px; }
+.crx-req-a { margin-top: 2px; font-size: 13px; color: var(--color-muted); }
+.crx-req-a b { margin-right: 6px; font-weight: 600; color: var(--color-ink); }
+.crx-req.is-problem .crx-req-a b { color: var(--color-danger-ink); }
+.crx-req.is-unknown .crx-req-a b { color: var(--color-check-ink); }
+.crx-req-law { margin-top: 4px; font-size: 12px; color: var(--color-faint); }
+.crx-req-law summary { cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crx-req-law summary:hover { color: var(--color-blue-ink); }
+.crx-req-law blockquote { margin-top: 6px; padding: 8px 10px; border-left: 2px solid var(--color-line); background: var(--color-subtle); border-radius: 0 6px 6px 0; color: var(--color-muted); white-space: pre-line; }
+.crx-req-law blockquote b { display: block; margin-bottom: 2px; font-weight: 600; color: var(--color-ink); }

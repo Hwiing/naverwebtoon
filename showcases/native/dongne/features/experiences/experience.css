@@ -1,0 +1,31 @@
+@import './styles/controls.css';
+@import './styles/header.css';
+@import './styles/workspace.css';
+@import './styles/map-location-picker.css';
+@import './styles/registration.css';
+@import './styles/detail.css';
+@import './styles/mobile-spacing.css';
+
+.experience-guide h1, .experience-results h2 { font-size: var(--text-heading); line-height: 1.5; }
+.experience-guide li { margin: 18px 0; line-height: 1.6; }
+.experience-guide p, .experience-results p { line-height: 1.7; color: var(--ui-muted); }
+.experience-page .experience-results { min-height: 460px; }
+.experience-card-list { display: grid; gap: 12px; }
+.experience-card { color: inherit; text-decoration: none; padding: 16px; border: 1px solid var(--ui-line); border-radius: 16px; background: white; }
+.experience-card .favorite-thumb { object-fit: cover; }
+.experience-detail { overflow-y: auto; }
+.experience-detail h2 { font-size: var(--text-subheading); margin-top: 24px; }
+.experience-detail img { width: 100%; border-radius: 12px; }
+.experience-detail dt { font-weight: var(--weight-bold); }
+.experience-detail dd { margin: 4px 0 12px; }
+.experience-page .experience-results { overflow-y: auto; max-height: 100%; }
+
+
+.experience-user-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.experience-user-actions form, .experience-user-actions label, .experience-user-actions p { flex-basis: 100%; }
+.marker-free { background: var(--ui-mint) !important; color: var(--ui-ink) !important; }
+.marker-conditional, .marker-trial { background: var(--ui-primary) !important; color: white !important; }
+.marker-closing { background: var(--ui-yellow) !important; color: var(--ui-ink) !important; }
+.marker-unverified { background: var(--ui-line) !important; color: var(--ui-ink) !important; }
+.experience-audit-discovery{display:flex;gap:8px;flex-wrap:wrap}
+.experience-image-placeholder { display:grid; place-items:center; background:var(--ui-canvas); color:var(--ui-muted); min-width:64px; min-height:64px; }
