@@ -11,6 +11,8 @@ export interface Project {
   metric: string;
   role: string;
   context?: string;
+  thumbnail?: string;
+  thumbnailAlt?: string;
   overview: string;
   problem: string;
   steps: { title: string; body: string }[];
@@ -56,6 +58,8 @@ export const projects: Project[] = [
     coverTitle: ["아이의 생각을", "온전히 읽다"],
     category: "비전 · 멀티모달",
     service: "nonhee.com",
+    thumbnail: "screenshots/nonhee-handwriting.png",
+    thumbnailAlt: "초등학생이 쓴 손글씨 원고",
     url: "https://nonhee.com",
     tags: ["Paddle VLM", "LoRA", "OCR", "CER"],
     metric: "문자 오류율 CER 43% → 7%",
@@ -119,7 +123,7 @@ export const projects: Project[] = [
     title: "선박 식별 AI 모델 설계",
     coverTitle: ["단서로 찾는", "단 하나의 선박"],
     category: "머신러닝 · 랭킹",
-    service: "HarborAI",
+    service: "HARBOR",
     tags: ["Phonetic Matching", "Ranking", "Recall", "LightGBM"],
     metric: "Public 최고 0.95231",
     summary:
