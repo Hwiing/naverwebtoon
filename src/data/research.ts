@@ -24,7 +24,7 @@ export const research: Record<string, ProjectResearch> = {
     demoMode: "목업 데이터 · 규칙 기반 검색",
     metrics: [
       { value: "60M · 100M", label: "직접 사전학습한 모델" },
-      { value: "2.187B", label: "학습한 타깃 토큰" },
+      { value: "21.87억", label: "사전학습 예측 대상 토큰" },
       { value: "27.98% ↓", label: "도메인 검증 NLL" },
     ],
     studies: [

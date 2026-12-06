@@ -47,7 +47,7 @@
   line-height: 1.3;
 }
 .detail-page {
-  max-width: 1240px;
+  max-width: var(--page);
 }
 .site-footer {
   margin-top: 72px;

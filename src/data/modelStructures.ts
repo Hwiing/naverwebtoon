@@ -43,7 +43,10 @@ export const modelStructures: Record<string, ModelStructure> = {
     details: [
       { label: "모델 규모", value: "60M · 100M 계열 직접 사전학습" },
       { label: "학습 데이터", value: "일반 말뭉치 + 자연어 → 검색 조건" },
-      { label: "후속 학습", value: "SFT · 기존 유형 replay" },
+      {
+        label: "후속 학습",
+        value: "지도 미세조정 · 이전 예제를 섞어 기존 유형 유지",
+      },
     ],
   },
   nonhee: {
