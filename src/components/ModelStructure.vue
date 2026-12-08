@@ -152,7 +152,9 @@ defineProps<{ model: ModelStructure }>();
   border-bottom: 1px solid #d7d7d7;
   text-align: center;
   padding: 14px 12px;
-  font: 700 15px/1.6 var(--font-body);
+  font:
+    700 15px/1.6 MaruBuri,
+    serif;
   word-break: keep-all;
 }
 .model-stages {
@@ -251,7 +253,7 @@ defineProps<{ model: ModelStructure }>();
 }
 .model-stage-key h5,
 .model-stage-badge.lora-emphasis {
-  color: var(--accent, #1262c0);
+  color: #087536;
 }
 @media (max-width: 1050px) {
   .model-pipeline {

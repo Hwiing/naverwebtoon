@@ -44,26 +44,8 @@ function focusMain() {
     <header class="site-header">
       <div class="header-inner page-width">
         <RouterLink to="/" class="brand" aria-label="HWIING 홈"
-          ><span class="brand-symbol" aria-hidden="true"><i></i><b></b></span
           ><span class="brand-en">HWIING</span></RouterLink
         >
-        <nav class="main-nav" aria-label="메인 메뉴">
-          <RouterLink
-            to="/"
-            class="home-tab"
-            :class="{ selected: route.name === 'home' }"
-            :aria-current="route.name === 'home' ? 'page' : undefined"
-            >홈</RouterLink
-          >
-          <RouterLink
-            v-for="project in projects"
-            :key="project.id"
-            :to="`/projects/${project.id}`"
-            :class="{ selected: route.name === project.id }"
-            :aria-current="route.name === project.id ? 'page' : undefined"
-            >{{ project.shortTitle }}</RouterLink
-          >
-        </nav>
         <form class="search-form" role="search" @submit.prevent="submitSearch">
           <label class="sr-only" for="project-search">프로젝트 검색</label>
           <input
@@ -94,6 +76,25 @@ function focusMain() {
         >
       </div>
     </header>
+    <div class="nav-wrap">
+      <nav class="main-nav page-width" aria-label="메인 메뉴">
+        <RouterLink
+          to="/"
+          class="home-tab"
+          :class="{ selected: route.name === 'home' }"
+          :aria-current="route.name === 'home' ? 'page' : undefined"
+          >홈</RouterLink
+        >
+        <RouterLink
+          v-for="project in projects"
+          :key="project.id"
+          :to="`/projects/${project.id}`"
+          :class="{ selected: route.name === project.id }"
+          :aria-current="route.name === project.id ? 'page' : undefined"
+          >{{ project.shortTitle }}</RouterLink
+        >
+      </nav>
+    </div>
   </div>
   <main id="main-content" tabindex="-1"><RouterView /></main>
   <footer v-if="route.name === 'home'" class="site-footer page-width">

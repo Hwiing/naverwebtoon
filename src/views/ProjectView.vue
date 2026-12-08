@@ -4,7 +4,6 @@ import { projects } from "../data/projects";
 import { research } from "../data/research";
 import { modelStructures } from "../data/modelStructures";
 import ResearchResults from "../components/ResearchResults.vue";
-import ServiceIcon from "../components/ServiceIcon.vue";
 
 const props = defineProps<{ id: string }>();
 const project = computed(() => projects.find((item) => item.id === props.id)!);
@@ -30,12 +29,9 @@ const screenshots = computed(() => {
 <template>
   <article class="detail-page page-width">
     <header class="case-header">
-      <div class="case-title-block">
-        <div class="case-icon"><ServiceIcon :kind="id" /></div>
-        <div>
-          <p class="case-service">{{ project.service }}</p>
-          <h1>{{ project.title }}</h1>
-        </div>
+      <div>
+        <p class="case-service">{{ project.service }}</p>
+        <h1>{{ project.title }}</h1>
       </div>
       <div class="case-links">
         <a :href="record.repository" target="_blank" rel="noopener noreferrer"
