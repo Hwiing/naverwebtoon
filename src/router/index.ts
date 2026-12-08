@@ -25,8 +25,8 @@ const router = createRouter({
 router.afterEach((to) => {
   const project = projects.find((item) => item.id === to.name);
   document.title = project
-    ? `${project.shortTitle} · HWIING 포트폴리오`
-    : "HWIING 포트폴리오 · AI & ML";
+    ? `${project.shortTitle} · HWIING AI & CLOUD`
+    : "HWIING · AI & CLOUD";
 });
 
 export default router;
