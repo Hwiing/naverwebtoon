@@ -27,7 +27,7 @@ const visibleProjects = computed(() =>
         class="category-link category-featured"
         aria-current="page"
       >
-        <ServiceIcon kind="featured" /><span>Featured</span>
+        <ServiceIcon kind="featured" /><span>프로젝트 목차</span>
       </RouterLink>
       <RouterLink
         v-for="project in projects"
@@ -43,7 +43,7 @@ const visibleProjects = computed(() =>
     </nav>
     <div class="cloud-featured" :class="{ 'is-search': query }">
       <aside class="featured-visual" aria-hidden="true">
-        <p>Featured</p>
+        <p>프로젝트 목차</p>
         <svg class="featured-art" viewBox="0 0 300 450" fill="none">
           <defs>
             <linearGradient
@@ -84,7 +84,9 @@ const visibleProjects = computed(() =>
         aria-labelledby="projects-title"
       >
         <div class="section-heading">
-          <h1 id="projects-title">{{ query ? "검색 결과" : "AI 프로젝트" }}</h1>
+          <h1 id="projects-title">
+            {{ query ? "검색 결과" : "저의 프로젝트에 대해 소개합니다." }}
+          </h1>
         </div>
         <div v-if="query" class="search-context">
           <span>“{{ query }}”</span><RouterLink to="/">검색 초기화</RouterLink>
